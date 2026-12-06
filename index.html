@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetherLink</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0911;color:#eee;
+ font-family:Arial,sans-serif;padding:24px 16px;
+}
+header{text-align:center;margin:30px 0}
+h1{font-size:36px;margin:0;color:#c084fc}
+header p{color:#aaa}
+main{max-width:480px;margin:auto}
+.card{
+ background:#171321;border:1px solid #38264d;
+ border-radius:18px;padding:20px;margin:18px 0;
+}
+h2{font-size:20px;margin-top:0}
+label{display:block;color:#bbb;margin:14px 0 7px}
+input,select{
+ width:100%;padding:14px;border-radius:10px;
+ background:#0d0b13;color:white;
+ border:1px solid #49345f;font-size:17px;
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:#9333ea;color:white;font-size:17px;
+ font-weight:bold;margin-top:18px;
+}
+.result{
+ background:#251637;padding:17px;border-radius:12px;
+ margin-top:18px;display:none;line-height:2;
+}
+.result strong{color:#d8b4fe}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+ <h1>🔥 NetherLink</h1>
+ <p>Your Minecraft World Companion</p>
+</header>
+<main>
+ <section class="card">
+  <h2>Coordinate Converter</h2>
+  <label>Edition</label>
+  <select id="edition">
+   <option>Java Edition</option>
+   <option>Bedrock Edition</option>
+  </select>
+  <label>Conversion direction</label>
+  <select id="direction">
+   <option value="toNether">Overworld → Nether</option>
+   <option value="toOverworld">Nether → Overworld</option>
+  </select>
+  <label>X Coordinate</label>
+  <input id="x" type="number" step="any" placeholder="Enter X">
+  <label>Z Coordinate</label>
+  <input id="z" type="number" step="any" placeholder="Enter Z">
+  <button onclick="convert()">Convert Coordinates</button>
+  <div class="result" id="result">
+   <strong>Converted Coordinates</strong>
+   <div id="output"></div>
+   <button onclick="copyResult()">Copy Coordinates</button>
+  </div>
+ </section>
+ <p style="text-align:center;color:#888;font-size:12px">
+  NetherLink © 2026
+ </p>
+</main>
+<script>
+let converted="";
+function convert(){
+ const x=document.getElementById('x').value;
+ const z=document.getElementById('z').value;
+ if(x.trim()===''||z.trim()===''){
+  alert('Please enter both X and Z coordinates');
+  return;
+ }
+ const a=Number(x),b=Number(z);
+ if(!Number.isFinite(a)||!Number.isFinite(b)){
+  alert('Invalid coordinates');return;
+ }
+ const direction=document.getElementById('direction').value;
+ const factor=direction==='toNether'?8:1/8;
+ const nx=a/factor, nz=b/factor;
+ const format=n=>Number(n.toFixed(3));
+ converted=`X: ${format(nx)} | Z: ${format(nz)}`;
+ document.getElementById('output').textContent=converted;
+ document.getElementById('result').style.display='block';
+}
+async function copyResult(){
+ try{
+  await navigator.clipboard.writeText(converted);
+  alert('Coordinates copied!');
+ }catch(e){
+  alert('Copy unavailable in this browser');
+ }
+}
+</script>
+</body>
+</html>
