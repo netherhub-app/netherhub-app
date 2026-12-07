@@ -1042,8 +1042,39 @@
         </div>
       </div>
 
-      <!-- SUBTAB: STRONGHOLD -->
+      <!-- SUBTAB: STRONGHOLD & SEED MAP -->
       <div id="subpanel-stronghold" class="subtab-panel">
+        <div class="glass-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" data-i18n="seedTitle">Seed Map (Stronghold &amp; Trial Chambers)</h2>
+              <p class="card-sub" data-i18n="seedSub">Enter your World Seed to open an interactive map showing Strongholds, Trial Chambers, Villages, Fortresses &amp; more.</p>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div>
+              <label for="seed-input" class="field-label" data-i18n="seedLabel">World Seed</label>
+              <input id="seed-input" type="text" placeholder="e.g. -189012883" class="input-field mono" dir="ltr" />
+            </div>
+            <div>
+              <label for="seed-dim" class="field-label" data-i18n="dimLabel">Dimension</label>
+              <select id="seed-dim" class="input-field">
+                <option value="overworld">Overworld</option>
+                <option value="nether">Nether</option>
+                <option value="end">The End</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <div><label for="seed-x" class="field-label">X <span data-i18n="optional" style="opacity:0.55;font-weight:400;">(optional)</span></label><input id="seed-x" type="number" placeholder="0" class="input-field mono" /></div>
+              <div><label for="seed-z" class="field-label">Z <span data-i18n="optional" style="opacity:0.55;font-weight:400;">(optional)</span></label><input id="seed-z" type="number" placeholder="0" class="input-field mono" /></div>
+            </div>
+          </div>
+
+          <button type="button" id="open-seed-map-btn" class="btn-primary" style="width:100%;" data-i18n="openSeedMapBtn">
+            Open Stronghold &amp; Trial Chamber Map &nearr;
+          </button>
+        </div>
         <div class="glass-card">
           <div class="card-head">
             <div>
@@ -1505,14 +1536,14 @@
           noMatchTitle: 'No matching locations', noMatchSub: 'Try clearing your search or switching the dimension filter.',
           emptyTitle: 'No saved locations yet', emptySub: 'Save your bases, villages, farms, and Nether portals so you never lose them.',
           addFirstBtn: '+ Add First Location', loadSamplesBtn: 'Load Sample World', deleteConfirm: 'Delete this location?', yes: 'Yes', no: 'No', copyBtn: 'Copy',
-          subCalc: 'Calculators', subStronghold: 'Stronghold', subTodo: 'World To-Do', subEnchants: 'Enchantments', subPotions: 'Potions',
+          subCalc: 'Calculators', subStronghold: 'Structures & Seed', subTodo: 'World To-Do', subEnchants: 'Enchantments', subPotions: 'Potions',
           distTitle: 'Distance & Travel Time Calculator', distSub: 'Measure block distance between two coordinates and compare travel speeds.',
           pointA: 'Point A', pointB: 'Point B', pickSaved: 'Pick saved...', blockDist: 'Block Distance', sprint: 'Sprint', elytra: 'Elytra Flight', iceBoat: 'Nether Ice Boat',
           chunkTitle: 'Chunk & Region Finder', chunkSub: 'Great for Bedrock players finding chunk borders for farms.',
           blockX: 'Block X', blockZ: 'Block Z', chunkCoords: 'Chunk Coords:', insideChunk: 'Inside Chunk (0–15):', chunkBorders: 'Chunk Borders (X / Z):', regionFile: 'Region File:',
           stackTitle: 'Stack & Shulker Calculator', stackSub: 'Convert item counts into Shulker Boxes & stacks.',
           totalItems: 'Total Items', stackSize: 'Stack Size', shulkersLabel: 'Shulker Boxes (27 slots):', stacksLabel: 'Stacks', looseLabel: 'Loose Items:',
-          shTitle: 'Stronghold Finder (2-Throw Triangulation)', shThrow1: 'Throw #1', shThrow2: 'Throw #2', shAngle: 'Angle (°)', shResultTitle: 'Predicted Stronghold Location',
+          seedTitle: 'Seed Map (Stronghold & Trial Chambers)', seedSub: 'Enter your World Seed to open an interactive map showing Strongholds, Trial Chambers, Villages, Fortresses & more.', seedLabel: 'World Seed', openSeedMapBtn: 'Open Stronghold & Trial Chamber Map ↗', shTitle: 'Stronghold Finder (2-Throw Triangulation)', shThrow1: 'Throw #1', shThrow2: 'Throw #2', shAngle: 'Angle (°)', shResultTitle: 'Predicted Stronghold Location',
           todoTitle: 'World Projects Checklist', todoSub: 'Track your survival goals, farms, and builds in this world.', todoAddBtn: '+ Add Goal',
           enchTitle: 'Minecraft Enchantments Guide', enchSub: 'Every enchantment with its benefit, max level, and compatible weapon or gear.',
           potTitle: 'Brewing & Potions Guide', potSub: 'Start with Water Bottle + Nether Wart = Awkward Potion, then add the main ingredient.',
@@ -1539,14 +1570,14 @@
           noMatchTitle: 'لا توجد نتائج مطابقة', noMatchSub: 'جرب مسح البحث أو تغيير فلتر البُعد.',
           emptyTitle: 'ماكو مواقع محفوظة بعد', emptySub: 'احفظ بيتك، القرى، الفارمات وبوابات النذر حتى ما تضيعها.',
           addFirstBtn: '+ إضافة أول موقع', loadSamplesBtn: 'تجربة بأمثلة جاهزة', deleteConfirm: 'تحذف هذا الموقع؟', yes: 'نعم', no: 'لا', copyBtn: 'نسخ',
-          subCalc: 'الحاسبات', subStronghold: 'بوابة التنين', subTodo: 'مهام العالم', subEnchants: 'التطويرات', subPotions: 'الجرعات',
+          subCalc: 'الحاسبات', subStronghold: 'الهياكل والـ Seed', subTodo: 'مهام العالم', subEnchants: 'التطويرات', subPotions: 'الجرعات',
           distTitle: 'حاسبة المسافة ووقت السفر', distSub: 'احسب المسافة بالبلوكات بين نقطتين وقارن سرعة السفر.',
           pointA: 'النقطة أ', pointB: 'النقطة ب', pickSaved: 'اختر محفوظ...', blockDist: 'المسافة بالبلوكات', sprint: 'ركض', elytra: 'طيران إليترا', iceBoat: 'قارب على الثلج بالنذر',
           chunkTitle: 'محدد الـ Chunk والمنطقة', chunkSub: 'مفيد للاعبي البيدروك لمعرفة حدود الـ Chunk لبناء الفارمات.',
           blockX: 'بلوكة X', blockZ: 'بلوكة Z', chunkCoords: 'إحداثيات الـ Chunk:', insideChunk: 'الموقع داخل الـ Chunk:', chunkBorders: 'حدود الـ Chunk (X / Z):', regionFile: 'ملف المنطقة:',
           stackTitle: 'حاسبة الستاك والـ Shulker', stackSub: 'حوّل عدد الأغراض إلى صناديق شولكر وستاكات.',
           totalItems: 'مجموع الأغراض', stackSize: 'حجم الستاك', shulkersLabel: 'صناديق Shulker (27 خانة):', stacksLabel: 'ستاكات', looseLabel: 'الباقي:',
-          shTitle: 'محدد بوابة التنين (Stronghold Finder)', shThrow1: 'الرمية الأولى', shThrow2: 'الرمية الثانية', shAngle: 'الزاوية (°)', shResultTitle: 'الموقع المتوقع لبوابة التنين',
+          seedTitle: 'خريطة الـ Seed (كاشف التريل والسترونج هولد)', seedSub: 'اكتب رقم الـ Seed مال عالمك حتى تفتح خريطة جاهزة تطلعلك أماكن الـ Trial Chambers والـ Stronghold والقرى.', seedLabel: 'رقم الـ Seed', openSeedMapBtn: 'فتح خريطة الهياكل والـ Seed ↗', shTitle: 'محدد بوابة التنين (بدون Seed)', shThrow1: 'الرمية الأولى', shThrow2: 'الرمية الثانية', shAngle: 'الزاوية (°)', shResultTitle: 'الموقع المتوقع لبوابة التنين',
           todoTitle: 'قائمة مهام ومشاريع العالم', todoSub: 'سجّل أهدافك بالعالم مثل الفارمات وقتل التنين وتابع تقدمك.', todoAddBtn: '+ إضافة هدف',
           enchTitle: 'دليل التطويرات (Enchantments)', enchSub: 'كل تطويرة مع فائدتها، أقصى ليفل، وعلى أي سلاح أو أداة تُستعمل.',
           potTitle: 'دليل الجرعات (Potions)', potSub: 'تبدي بزجاجة ماء + Nether Wart = Awkward Potion، وبعدين تضيف المكون الأساسي.',
@@ -2520,6 +2551,21 @@
         if (!lastStronghold) return;
         openModal({ name: 'End Stronghold', dim: 'Overworld', cat: 'Structure', x: lastStronghold.x, y: 24, z: lastStronghold.z });
       });
+      document.getElementById('open-seed-map-btn').addEventListener('click', () => {
+        const seedVal = document.getElementById('seed-input').value.trim();
+        if (!seedVal) {
+          showToast(state.lang === 'ar' ? 'اكتب رقم الـ Seed أولاً' : 'Please enter a World Seed first');
+          document.getElementById('seed-input').focus();
+          return;
+        }
+        const dim = document.getElementById('seed-dim').value || 'overworld';
+        const platform = state.edition === 'Bedrock' ? 'bedrock_26_0' : 'java_26_3';
+        const sx = document.getElementById('seed-x').value.trim() || '0';
+        const sz = document.getElementById('seed-z').value.trim() || '0';
+        const url = `https://www.chunkbase.com/apps/seed-map#seed=${encodeURIComponent(seedVal)}&platform=${platform}&dimension=${dim}&x=${encodeURIComponent(sx)}&z=${encodeURIComponent(sz)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
       document.getElementById('sh-tp-btn').addEventListener('click', () => {
         if (!lastStronghold) return;
         copyText(`/tp @s ${lastStronghold.x} ~ ${lastStronghold.z}`, state.lang === 'ar' ? 'تم نسخ أمر /tp!' : 'Teleport command copied!');
