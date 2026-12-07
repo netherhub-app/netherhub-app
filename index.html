@@ -710,8 +710,11 @@
         </button>
       </nav>
 
-      <!-- Language + Edition -->
+      <!-- Account + Language + Edition -->
       <div class="header-controls">
+        <button type="button" id="auth-open-btn" class="lang-btn" style="border-color:rgba(168,85,247,0.45);" title="Account & Cloud Sync">
+          <span id="auth-btn-label" data-i18n="loginBtn">Login</span>
+        </button>
         <button type="button" id="lang-toggle-btn" class="lang-btn" title="Switch Language">
           <span id="lang-label">عربي</span>
         </button>
@@ -1291,12 +1294,63 @@
     </div>
   </div>
 
+  <!-- Auth & Cloud Sync Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="margin:0;font-size:17px;font-weight:700;" data-i18n="authModalTitle">Account &amp; Cloud Sync</h3>
+        <button type="button" id="close-auth-btn" style="font-size:18px;color:var(--text-muted);padding:4px 8px;" aria-label="Close">&times;</button>
+      </div>
+
+      <!-- Logged Out View -->
+      <div id="auth-logged-out" style="display:flex;flex-direction:column;gap:12px;">
+        <p class="card-sub" style="margin:0;" data-i18n="authSub">Sign in to save your coordinates and World To-Do across all your devices and browsers.</p>
+        <form id="auth-form" style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <label for="auth-email" class="field-label" data-i18n="emailLabel">Email</label>
+            <input id="auth-email" type="email" required placeholder="player@example.com" class="input-field" dir="ltr" />
+          </div>
+          <div>
+            <label for="auth-pass" class="field-label" data-i18n="passLabel">Password (6+ chars)</label>
+            <input id="auth-pass" type="password" required minlength="6" placeholder="••••••••" class="input-field" dir="ltr" />
+          </div>
+          <div id="auth-error" class="hidden" style="font-size:12px;color:var(--red);background:rgba(248,113,113,0.12);padding:8px 10px;border-radius:8px;"></div>
+          <div style="display:flex;gap:8px;padding-top:4px;">
+            <button type="submit" id="auth-signin-btn" class="btn-primary" style="flex:1;" data-i18n="signInBtn">Sign In</button>
+            <button type="button" id="auth-signup-btn" class="btn-secondary" style="flex:1;" data-i18n="signUpBtn">Create Account</button>
+          </div>
+        </form>
+        <div style="display:flex;align-items:center;gap:8px;opacity:0.5;font-size:11px;">
+          <div style="flex:1;height:1px;background:var(--border);"></div>
+          <span data-i18n="orText">OR</span>
+          <div style="flex:1;height:1px;background:var(--border);"></div>
+        </div>
+        <button type="button" id="auth-google-btn" class="btn-secondary" style="width:100%;" data-i18n="googleSignInBtn">Continue with Google</button>
+      </div>
+
+      <!-- Logged In View -->
+      <div id="auth-logged-in" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="sub-box">
+          <div style="font-size:11px;color:var(--emerald);font-weight:700;" data-i18n="cloudSyncedBadge">&#9729; Cloud Sync Active</div>
+          <div id="auth-user-email" class="mono" style="font-size:13px;color:#fff;margin-top:4px;word-break:break-all;" dir="ltr"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="auth-sync-now-btn" class="btn-emerald" style="flex:1;" data-i18n="syncNowBtn">Sync Now</button>
+          <button type="button" id="auth-signout-btn" class="btn-secondary" style="flex:1;color:var(--red);" data-i18n="signOutBtn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast hidden">
     <span style="color:var(--emerald);">&check;</span>
     <span id="toast-msg">Copied!</span>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
     (function () {
       const STORAGE_KEY = 'netherlink_locations_v1';
@@ -1456,7 +1510,7 @@
           enchTitle: 'Minecraft Enchantments Guide', enchSub: 'Every enchantment with its benefit, max level, and compatible weapon or gear.',
           potTitle: 'Brewing & Potions Guide', potSub: 'Start with Water Bottle + Nether Wart = Awkward Potion, then add the main ingredient.',
           modRedstone: '+ Redstone = Longer Duration', modGlowstone: '+ Glowstone = Stronger (Level II)', modGunpowder: '+ Gunpowder = Splash Potion',
-          modsTitle: 'Mods & Resource Packs', modsSub: 'Curated official links for PvP, Building, Performance & Resource Packs (Java & Bedrock).', modCatPvp: 'PvP', modCatBuild: 'Building', modCatPack: 'Resource Packs', modCatPerf: 'Performance', load50Btn: 'Load 50+ Live', modalAdd: 'Save Location', modalEdit: 'Edit Location', locNameLabel: 'Location Name', dimLabel: 'Dimension', catLabel: 'Category', notesLabel: 'Notes', cancelBtn: 'Cancel', shareMsg: 'Enjoying NetherHub? Share it with your Minecraft squad!', shareBtn: 'Share Site',
+          modsTitle: 'Mods & Resource Packs', modsSub: 'Curated official links for PvP, Building, Performance & Resource Packs (Java & Bedrock).', modCatPvp: 'PvP', modCatBuild: 'Building', modCatPack: 'Resource Packs', modCatPerf: 'Performance', load50Btn: 'Load 50+ Live', modalAdd: 'Save Location', modalEdit: 'Edit Location', locNameLabel: 'Location Name', dimLabel: 'Dimension', catLabel: 'Category', notesLabel: 'Notes', cancelBtn: 'Cancel', shareMsg: 'Enjoying NetherHub? Share it with your Minecraft squad!', shareBtn: 'Share Site', loginBtn: 'Login', authModalTitle: 'Account & Cloud Sync', authSub: 'Sign in to save your coordinates and World To-Do across all your devices and browsers.', emailLabel: 'Email', passLabel: 'Password (6+ chars)', signInBtn: 'Sign In', signUpBtn: 'Create Account', orText: 'OR', googleSignInBtn: 'Continue with Google', cloudSyncedBadge: 'Cloud Sync Active', syncNowBtn: 'Sync Now', signOutBtn: 'Sign Out',
         },
         ar: {
           tagline: 'رفيقك في عالم ماين كرافت', navConvert: 'المحول', navSaved: 'المحفوظة', navTools: 'أدوات اللاعب', navToolsShort: 'الأدوات', navMods: 'المودات', navModsShort: 'المودات',
@@ -1490,7 +1544,7 @@
           enchTitle: 'دليل التطويرات (Enchantments)', enchSub: 'كل تطويرة مع فائدتها، أقصى ليفل، وعلى أي سلاح أو أداة تُستعمل.',
           potTitle: 'دليل الجرعات (Potions)', potSub: 'تبدي بزجاجة ماء + Nether Wart = Awkward Potion، وبعدين تضيف المكون الأساسي.',
           modRedstone: '+ Redstone = مدة أطول', modGlowstone: '+ Glowstone = قوة مضاعفة (II)', modGunpowder: '+ Gunpowder = جرعة رمي (Splash)',
-          modsTitle: 'المودات والريسورس باكات', modsSub: 'روابط رسمية ومضمونة لمودات الـ PvP، البناء، الفريمات والريسورس باكات (جافا وبيدروك).', modCatPvp: 'PvP قتال', modCatBuild: 'البناء', modCatPack: 'ريسورس باكات', modCatPerf: 'الفريمات والشادرز', load50Btn: 'تحميل 50+ مود مباشر', modalAdd: 'حفظ موقع جديد', modalEdit: 'تعديل الموقع', locNameLabel: 'اسم الموقع', dimLabel: 'البُعد (Dimension)', catLabel: 'التصنيف', notesLabel: 'ملاحظات', cancelBtn: 'إلغاء', shareMsg: 'عجبك الموقع؟ شاركه ويا أصدقائك اللاعبين!', shareBtn: 'مشاركة الرابط',
+          modsTitle: 'المودات والريسورس باكات', modsSub: 'روابط رسمية ومضمونة لمودات الـ PvP، البناء، الفريمات والريسورس باكات (جافا وبيدروك).', modCatPvp: 'PvP قتال', modCatBuild: 'البناء', modCatPack: 'ريسورس باكات', modCatPerf: 'الفريمات والشادرز', load50Btn: 'تحميل 50+ مود مباشر', modalAdd: 'حفظ موقع جديد', modalEdit: 'تعديل الموقع', locNameLabel: 'اسم الموقع', dimLabel: 'البُعد (Dimension)', catLabel: 'التصنيف', notesLabel: 'ملاحظات', cancelBtn: 'إلغاء', shareMsg: 'عجبك الموقع؟ شاركه ويا أصدقائك اللاعبين!', shareBtn: 'مشاركة الرابط', loginBtn: 'دخول', authModalTitle: 'الحساب والمزامنة السحابية', authSub: 'سجّل دخولك حتى تنحفظ إحداثياتك ومهامك بالسحابة وترجعلك بأي جهاز أو متصفح.', emailLabel: 'البريد الإلكتروني', passLabel: 'كلمة المرور (6 أحرف أو أكثر)', signInBtn: 'تسجيل الدخول', signUpBtn: 'حساب جديد', orText: 'أو', googleSignInBtn: 'الدخول بحساب كوكل', cloudSyncedBadge: 'المزامنة السحابية فعّالة', syncNowBtn: 'مزامنة الآن', signOutBtn: 'تسجيل خروج',
         },
       };
 
@@ -1515,10 +1569,96 @@
         } catch (e) {}
       }
 
-      function saveLocationsToStorage() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.locations)); } catch (e) {} }
+      let fbAuth = null, fbDb = null, currentUser = null;
+
+      function saveLocationsToStorage() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.locations)); } catch (e) {}
+        syncToCloud();
+      }
       function saveEditionToStorage() { try { localStorage.setItem(EDITION_KEY, state.edition); } catch (e) {} }
       function saveLangToStorage() { try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {} }
-      function saveTodosToStorage() { try { localStorage.setItem(TODO_KEY, JSON.stringify(state.todos)); } catch (e) {} }
+      function saveTodosToStorage() {
+        try { localStorage.setItem(TODO_KEY, JSON.stringify(state.todos)); } catch (e) {}
+        syncToCloud();
+      }
+
+      async function syncToCloud() {
+        if (!fbDb || !currentUser) return;
+        try {
+          await fbDb.collection('users').doc(currentUser.uid).set({
+            locations: state.locations,
+            todos: state.todos,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {}
+      }
+
+      async function loadFromCloud() {
+        if (!fbDb || !currentUser) return;
+        try {
+          const doc = await fbDb.collection('users').doc(currentUser.uid).get();
+          if (doc.exists) {
+            const data = doc.data() || {};
+            if (Array.isArray(data.locations)) {
+              const seen = new Set(data.locations.map((l) => l.id));
+              const merged = [...data.locations];
+              state.locations.forEach((l) => { if (!seen.has(l.id)) merged.push(l); });
+              state.locations = merged;
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.locations)); } catch (e) {}
+            }
+            if (Array.isArray(data.todos)) {
+              const seenT = new Set(data.todos.map((t) => t.id));
+              const mergedT = [...data.todos];
+              state.todos.forEach((t) => { if (!seenT.has(t.id)) mergedT.push(t); });
+              state.todos = mergedT;
+              try { localStorage.setItem(TODO_KEY, JSON.stringify(state.todos)); } catch (e) {}
+            }
+            renderLocations();
+            renderTodos();
+          }
+          await syncToCloud();
+          showToast(state.lang === 'ar' ? 'تمت مزامنة بياناتك!' : 'Cloud data synced!');
+        } catch (e) {}
+      }
+
+      function updateAuthUI() {
+        const lbl = document.getElementById('auth-btn-label');
+        const loggedOutEl = document.getElementById('auth-logged-out');
+        const loggedInEl = document.getElementById('auth-logged-in');
+        const emailEl = document.getElementById('auth-user-email');
+        if (currentUser) {
+          lbl.textContent = state.lang === 'ar' ? 'حسابي' : 'Account';
+          loggedOutEl.classList.add('hidden');
+          loggedInEl.classList.remove('hidden');
+          emailEl.textContent = currentUser.email || currentUser.displayName || 'Player';
+        } else {
+          lbl.textContent = t('loginBtn');
+          loggedOutEl.classList.remove('hidden');
+          loggedInEl.classList.add('hidden');
+        }
+      }
+
+      function initFirebase() {
+        try {
+          if (typeof firebase === 'undefined') return;
+          const firebaseConfig = {
+            apiKey: "AIzaSyAn2Pqn_Xhhp9tHrvEIOnRFi3JvmeScKPA",
+            authDomain: "netherhub.firebaseapp.com",
+            projectId: "netherhub",
+            storageBucket: "netherhub.firebasestorage.app",
+            messagingSenderId: "238361195640",
+            appId: "1:238361195640:web:8af56843a16e7065b8298d"
+          };
+          if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          fbAuth = firebase.auth();
+          fbDb = firebase.firestore();
+          fbAuth.onAuthStateChanged((user) => {
+            currentUser = user;
+            updateAuthUI();
+            if (user) loadFromCloud();
+          });
+        } catch (e) {}
+      }
 
       let toastTimer = null;
       function showToast(msg) {
@@ -1624,6 +1764,7 @@
         renderPotions();
         renderTodos();
         renderMods();
+        updateAuthUI();
       }
 
       let lastConverted = null;
@@ -2403,6 +2544,64 @@
         copyText(shareUrl, state.lang === 'ar' ? 'تم نسخ رابط الموقع!' : 'Site link copied!');
       });
 
+      function showAuthError(err) {
+        const box = document.getElementById('auth-error');
+        box.textContent = (err && err.message) ? err.message : String(err);
+        box.classList.remove('hidden');
+      }
+
+      document.getElementById('auth-open-btn').addEventListener('click', () => {
+        document.getElementById('auth-error').classList.add('hidden');
+        document.getElementById('auth-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-auth-btn').addEventListener('click', () => document.getElementById('auth-modal').classList.add('hidden'));
+      document.getElementById('auth-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'auth-modal') document.getElementById('auth-modal').classList.add('hidden');
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!fbAuth) return showAuthError('Firebase unavailable offline.');
+        const email = document.getElementById('auth-email').value.trim();
+        const pass = document.getElementById('auth-pass').value;
+        document.getElementById('auth-error').classList.add('hidden');
+        try {
+          await fbAuth.signInWithEmailAndPassword(email, pass);
+          document.getElementById('auth-modal').classList.add('hidden');
+        } catch (err) { showAuthError(err); }
+      });
+
+      document.getElementById('auth-signup-btn').addEventListener('click', async () => {
+        if (!fbAuth) return showAuthError('Firebase unavailable offline.');
+        const email = document.getElementById('auth-email').value.trim();
+        const pass = document.getElementById('auth-pass').value;
+        document.getElementById('auth-error').classList.add('hidden');
+        if (!email || pass.length < 6) return showAuthError(state.lang === 'ar' ? 'اكتب إيميل صحيح وكلمة مرور 6 أحرف على الأقل' : 'Enter a valid email and 6+ char password.');
+        try {
+          await fbAuth.createUserWithEmailAndPassword(email, pass);
+          document.getElementById('auth-modal').classList.add('hidden');
+        } catch (err) { showAuthError(err); }
+      });
+
+      document.getElementById('auth-google-btn').addEventListener('click', async () => {
+        if (!fbAuth) return showAuthError('Firebase unavailable offline.');
+        document.getElementById('auth-error').classList.add('hidden');
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await fbAuth.signInWithPopup(provider);
+          document.getElementById('auth-modal').classList.add('hidden');
+        } catch (err) { showAuthError(err); }
+      });
+
+      document.getElementById('auth-sync-now-btn').addEventListener('click', () => loadFromCloud());
+      document.getElementById('auth-signout-btn').addEventListener('click', async () => {
+        if (!fbAuth) return;
+        await fbAuth.signOut();
+        document.getElementById('auth-modal').classList.add('hidden');
+        showToast(state.lang === 'ar' ? 'تم تسجيل الخروج' : 'Signed out');
+      });
+
+      initFirebase();
       initPwaManifest();
       loadStorage();
       setTab('convert');
