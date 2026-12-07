@@ -310,7 +310,7 @@
     .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 640px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-3 { grid-template-columns: repeat(4, 1fr); }
       .grid-2 { grid-template-columns: repeat(2, 1fr); }
       .grid-4 { grid-template-columns: repeat(4, 1fr); }
     }
@@ -672,6 +672,9 @@
         </button>
         <button type="button" data-tab-btn="tools" class="nav-btn">
           <span data-i18n="navTools">Player Tools</span>
+        </button>
+        <button type="button" data-tab-btn="mods" class="nav-btn">
+          <span data-i18n="navMods">Mods &amp; Packs</span>
         </button>
       </nav>
 
@@ -1109,6 +1112,42 @@
       </div>
     </section>
 
+
+    <!-- ==================== TAB 4: MODS & PACKS ==================== -->
+    <section id="panel-mods" class="tab-panel">
+      <div class="glass-card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="modsTitle">Mods &amp; Resource Packs</h2>
+            <p class="card-sub" data-i18n="modsSub">Curated official links for PvP, Building, Performance &amp; Resource Packs (Java &amp; Bedrock).</p>
+          </div>
+          <button type="button" id="fetch-50-mods-btn" class="btn-secondary">
+            <span data-i18n="load50Btn">Load 50+ Live</span>
+          </button>
+        </div>
+        <div id="mods-status" style="font-size:11px;color:var(--text-dim);margin-bottom:10px;"></div>
+
+        <div class="filter-row" style="margin-bottom:10px;">
+          <input id="mods-search" type="text" placeholder="Search mods or resource packs..." class="input-field" style="flex:1;min-width:160px;" />
+          <select id="mods-ed-filter" class="input-field" style="width:auto;">
+            <option value="All">Java &amp; Bedrock</option>
+            <option value="Java">Java Edition</option>
+            <option value="Bedrock">Bedrock Edition</option>
+          </select>
+        </div>
+
+        <div class="filter-pills">
+          <button type="button" data-mod-cat="All" data-i18n="filterAll" class="mod-cat-btn dim-filter-btn is-active">All</button>
+          <button type="button" data-mod-cat="PvP" data-i18n="modCatPvp" class="mod-cat-btn dim-filter-btn">PvP</button>
+          <button type="button" data-mod-cat="Building" data-i18n="modCatBuild" class="mod-cat-btn dim-filter-btn">Building</button>
+          <button type="button" data-mod-cat="Resource Pack" data-i18n="modCatPack" class="mod-cat-btn dim-filter-btn">Resource Packs</button>
+          <button type="button" data-mod-cat="Performance" data-i18n="modCatPerf" class="mod-cat-btn dim-filter-btn">Performance</button>
+        </div>
+      </div>
+
+      <div id="mods-list" class="grid-2"></div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -1158,6 +1197,9 @@
     </button>
     <button type="button" data-tab-btn="tools" class="nav-btn-mobile">
       <span data-i18n="navToolsShort">Tools</span>
+    </button>
+    <button type="button" data-tab-btn="mods" class="nav-btn-mobile">
+      <span data-i18n="navModsShort">Mods</span>
     </button>
   </nav>
 
@@ -1225,6 +1267,47 @@
       const EDITION_KEY = 'netherlink_edition_v1';
       const LANG_KEY = 'netherlink_lang_v1';
       const TODO_KEY = 'netherlink_todo_v1';
+
+      const MODS_DATA = [
+        // Java PvP & Performance
+        { nameEn: 'Sodium', nameAr: 'مود Sodium (رفع الفريمات)', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/mod/sodium', descEn: 'Massive FPS boost and smoother rendering for Java Edition & PvP.', descAr: 'يرفع الفريمات (FPS) بشكل خرافي ويخلي اللعبة كلش سلسة بالـ PvP.' },
+        { nameEn: 'Soup Visual (PvP Visual)', nameAr: 'مود Soup Visual للـ PvP', ed: 'Java', cat: 'PvP', src: 'Modrinth', url: 'https://modrinth.com/mod/soup-api', descEn: 'Customizable visual effects and clean PvP feedback.', descAr: 'إضافات وتأثيرات بصرية مخصصة لتجربة PvP احترافية.' },
+        { nameEn: 'Zoomify', nameAr: 'مود Zoomify (زوم سنايبر)', ed: 'Java', cat: 'PvP', src: 'Modrinth', url: 'https://modrinth.com/mod/zoomify', descEn: 'Smooth customizable zoom like OptiFine for spotting players.', descAr: 'زوم ناعم وقابل للتخصيص مثل الأوبتي فاين لمراقبة اللاعبين من بعيد.' },
+        { nameEn: 'AppleSkin', nameAr: 'مود AppleSkin (مؤشر الأكل)', ed: 'Java', cat: 'PvP', src: 'Modrinth', url: 'https://modrinth.com/mod/appleskin', descEn: 'Shows exact hunger & saturation restored by food on your HUD.', descAr: 'يبينلك شكد يعبّي الأكل من الجوع والتشبع قبل ما تاكله.' },
+        { nameEn: 'PvP Haimiya Pack', nameAr: 'ريسورس باك PvP Haimiya', ed: 'Java', cat: 'PvP', src: 'Modrinth', url: 'https://modrinth.com/resourcepack/pvp-haimiya-anime-pack', descEn: 'Clean gray-themed PvP resource pack with custom GUI & sky.', descAr: 'ريسورس باك PvP خفيف مع واجهة وسماء مخصصة للقتال.' },
+
+        // Java Building & Resource Packs
+        { nameEn: 'Litematica', nameAr: 'مود Litematica (مخططات البناء)', ed: 'Java', cat: 'Building', src: 'Modrinth', url: 'https://modrinth.com/mod/litematica', descEn: 'Project 3D hologram schematics to build huge bases in survival.', descAr: 'يعرضلك مخطط البناء كهولوغرام ثلاثي الأبعاد حتى تبني تصاميم ضخمة بالسيرفايفل.' },
+        { nameEn: 'Axiom', nameAr: 'مود Axiom (محرر البناء)', ed: 'Java', cat: 'Building', src: 'Modrinth', url: 'https://modrinth.com/mod/axiom', descEn: 'All-in-one 3D world editing and creative building tool.', descAr: 'أقوى أداة احترافية لتعديل العوالم والبناء السريع بالكرييتف.' },
+        { nameEn: 'Iris Shaders', nameAr: 'مود Iris Shaders (تشغيل الشادرز)', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/mod/iris', descEn: 'Run modern shader packs alongside Sodium with high FPS.', descAr: 'يشغل لك الشادرز الواقعية مع مود Sodium وبأعلى فريمات.' },
+        { nameEn: 'Fresh Animations', nameAr: 'باك Fresh Animations', ed: 'Java', cat: 'Resource Pack', src: 'Modrinth', url: 'https://modrinth.com/resourcepack/fresh-animations', descEn: 'Overhauls mob animations to look dynamic like Minecraft trailers.', descAr: 'يغير حركات الوحوش والحيوانات ويخليها واقعية مثل إعلانات ماين كرافت.' },
+        { nameEn: 'Faithful 32x', nameAr: 'باك Faithful 32x', ed: 'Java', cat: 'Resource Pack', src: 'Modrinth', url: 'https://modrinth.com/resourcepack/faithful-32x', descEn: 'Classic Minecraft style with crisp doubled 32x32 resolution.', descAr: 'يحافظ على شكل اللعبة الأصلي بس بدقة مضاعفة وأوضح بـ 32x.' },
+        { nameEn: 'Vanilla Tweaks', nameAr: 'باكات Vanilla Tweaks', ed: 'Java', cat: 'Resource Pack', src: 'VanillaTweaks', url: 'https://vanillatweaks.net/picker/resource-packs/', descEn: 'Pick and combine custom tweaks (Low Fire, Clear Glass, 3D Items).', descAr: 'تختار بنفسك الإضافات اللي تريدها مثل تقليل نار الشاشة والزجاج الشفاف.' },
+
+        // Bedrock Building, PvP & Resource Packs
+        { nameEn: 'Bedrock Chunk Visualizer', nameAr: 'أداة حدود الـ Chunk للبيدروك', ed: 'Bedrock', cat: 'Building', src: 'myGen', url: 'https://mygen.co.uk/project/bedrock-chunk-visualizer', descEn: 'Shows chunk borders & slime chunks in Bedrock using any compass.', descAr: 'يعرضلك حدود الـ Chunk وأماكن السلايم داخل عالم البيدروك بالبوصلة.' },
+        { nameEn: 'Chunk Visualizer Pack', nameAr: 'ريسورس باك Chunk Visualizer', ed: 'Bedrock', cat: 'Building', src: 'MCPEDL', url: 'https://mcpedl.com/chunk-visualizer-pack/', descEn: 'Lightweight Bedrock texture pack for aligning farms & builds.', descAr: 'باك خفيف للبيدروك يساعدك بضبط حدود الفارمات والمباني.' },
+        { nameEn: 'Lyrian [32x] PvP Pack', nameAr: 'ريسورس باك Lyrian 32x للـ PvP', ed: 'Bedrock', cat: 'PvP', src: 'MCPEDL', url: 'https://mcpedl.com/lyrian-32x/', descEn: 'Clean 32x Bedrock PvP pack with short swords and smooth FPS.', descAr: 'باك PvP مميز للبيدروك بسيوف قصيرة وألوان مريحة وفريمات عالية.' },
+        { nameEn: 'Bedrock Tweaks', nameAr: 'باكات Bedrock Tweaks', ed: 'Bedrock', cat: 'Resource Pack', src: 'BedrockTweaks', url: 'https://bedrocktweaks.net/resource-packs', descEn: 'Customize your own Bedrock pack (Low Shield, Low Fire, Clean UI).', descAr: 'تصمم باك البيدروك بنفسك: تصغير الدرع، تقليل النار، وواجهة نظيفة.' },
+        { nameEn: 'Bare Bones BE', nameAr: 'باك Bare Bones للبيدروك', ed: 'Bedrock', cat: 'Resource Pack', src: 'MCPEDL', url: 'https://mcpedl.com/bare-bones-be/', descEn: 'Simplistic, colorful trailer-style textures for Bedrock Edition.', descAr: 'يخلي ألوان وتكستشر اللعبة ناعمة وجميلة مثل تريلرات ماين كرافت.' },
+        { nameEn: 'Bare Bones & Stuff', nameAr: 'باك Bare Bones & Stuff', ed: 'Bedrock', cat: 'Resource Pack', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/barebonesnstuff', descEn: 'Bridges Bare Bones with Actions & Stuff animations in Bedrock.', descAr: 'يدمج جمال ألوان Bare Bones مع أنميشن Actions & Stuff بالبيدروك.' },
+        { nameEn: 'Truly Vanilla RTX', nameAr: 'باك Truly Vanilla RTX', ed: 'Bedrock', cat: 'Performance', src: 'MCPEDL', url: 'https://mcpedl.com/truly-vanilla-rtx/', descEn: 'Realistic ray-traced lighting & reflections for Bedrock RTX devices.', descAr: 'إضاءة وانعكاسات واقعية جداً لأجهزة البيدروك الداعمة للـ RTX.' },
+        { nameEn: 'Dark Visuals (Bedrock)', nameAr: 'باك Dark Visuals للبيدروك', ed: 'Bedrock', cat: 'Resource Pack', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/dark-visuals-resource-pack', descEn: 'Moody atmospheric lighting & Vibrant Visuals pack for Bedrock.', descAr: 'إضاءة داكنة وأجواء سينمائية مخصصة لميزة Vibrant Visuals بالبيدروك.' },
+        { nameEn: 'Durability Tools Viewer', nameAr: 'مود متانة الأدوات للبيدروك', ed: 'Bedrock', cat: 'PvP', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/durability-tools-viewer', descEn: 'Shows exact durability numbers on armor & tools during PvP.', descAr: 'يعرضلك رقم متانة الدروع والأسلحة بالضبط حتى ما تنكسر بنص القتال.' },
+
+        // Extra Java Performance, Shaders, Building & PvP
+        { nameEn: 'Lithium', nameAr: 'مود Lithium (تسريع السيرفر)', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/mod/lithium', descEn: 'Optimizes game physics, mob AI & chunk loading without changing vanilla.', descAr: 'يحسّن أداء اللعبة والوحوش والـ TPS بدون ما يغير أي شي بقواعد اللعبة.' },
+        { nameEn: 'Entity Culling', nameAr: 'مود Entity Culling', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/mod/entityculling', descEn: 'Skips rendering hidden mobs/chests behind walls for higher FPS.', descAr: 'يمنع رسم الوحوش والصناديق المخفية ورا الجدران حتى يرفع الفريمات.' },
+        { nameEn: 'Distant Horizons', nameAr: 'مود Distant Horizons', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/mod/distanthorizons', descEn: 'See 256+ chunks away with ultra-long render distance and low lag.', descAr: 'يخليك تشوف لمسافات بعيدة جداً (256+ chunk) بدون لاك قوي.' },
+        { nameEn: 'MakeUp - Ultra Fast', nameAr: 'شادر MakeUp للضعيفة', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/shader/makeup-ultra-fast-shaders', descEn: 'Customizable lightweight shader built for low-end PCs.', descAr: 'شادر خفيف جداً وقابل للتخصيص يشتغل بسلاسة على الأجهزة الضعيفة.' },
+        { nameEn: 'BSL Shaders', nameAr: 'شادر BSL Shaders', ed: 'Java', cat: 'Resource Pack', src: 'Modrinth', url: 'https://modrinth.com/shader/bsl-shaders', descEn: 'Bright, colorful shadows, volumetric light & realistic water.', descAr: 'شادر مشهور بألوانه المشرقة وظلاله الناعمة والمي الواقعي.' },
+        { nameEn: 'Complementary Reimagined', nameAr: 'شادر Complementary', ed: 'Java', cat: 'Resource Pack', src: 'Modrinth', url: 'https://modrinth.com/shader/complementary-reimagined/versions', descEn: 'Preserves vanilla Minecraft style with stunning lighting & clouds.', descAr: 'يحافظ على روح ماين كرافت الأصلية مع إضاءة وغيوم خرافية.' },
+        { nameEn: "Xaero's Minimap", nameAr: 'مود الخريطة Xaero Minimap', ed: 'Java', cat: 'PvP', src: 'Modrinth', url: 'https://modrinth.com/mod/xaeros-minimap', descEn: 'Shows nearby players, mobs & custom waypoints (includes Fair-Play PvP mode).', descAr: 'خريطة مصغرة تبين اللاعبين والوحوش ونقاط الحفظ (بيها وضع PvP عادل).' },
+        { nameEn: 'Jade', nameAr: 'مود Jade (معلومات البلوكات)', ed: 'Java', cat: 'Building', src: 'Modrinth', url: 'https://modrinth.com/mod/jade', descEn: 'Shows block name, tool needed & chest/furnace info on screen.', descAr: 'يعرضلك اسم البلوكة والأداة المناسبة وتفاصيل الصناديق من تباوع عليها.' },
+        { nameEn: 'Freecam', nameAr: 'مود Freecam (معاينة البناء)', ed: 'Java', cat: 'Building', src: 'Modrinth', url: 'https://modrinth.com/mod/freecam', descEn: 'Detach your camera to fly around and inspect large builds.', descAr: 'يفصل الكاميرا حتى تطير وتتفقد بناءك من كل الزوايا (للسنغل بلاير).' },
+        { nameEn: 'Mod Menu', nameAr: 'مود Mod Menu (إدارة المودات)', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/mod/modmenu', descEn: 'Adds a clean menu to view and configure all installed Fabric mods.', descAr: 'يضيف قائمة مرتبة باللعبة حتى تتحكم بإعدادات كل موداتك بسهولة.' },
+        { nameEn: 'ClassicCraft', nameAr: 'باك ClassicCraft الكلاسيكي', ed: 'Java', cat: 'Resource Pack', src: 'Modrinth', url: 'https://modrinth.com/resourcepack/classic-craft', descEn: 'Restores nostalgic Beta Minecraft textures, sounds & 2D items.', descAr: 'يرجعلك شكل وأصوات ماين كرافت القديمة الكلاسيكية.' },
+      ];
 
       const ENCHANTS = [
         { nameEn: 'Mending', nameAr: 'الإصلاح التلقائي (Mending)', max: 'I', gearKey: 'All', gearEn: 'All Tools, Weapons & Armor', gearAr: 'كل الأدوات والأسلحة والدروع', benefitEn: 'Uses XP orbs you collect to automatically repair durability.', benefitAr: 'يستخدم نقاط الخبرة (XP) اللي تجمعها حتى يصلح الأداة أو الدرع تلقائياً.' },
@@ -1294,7 +1377,7 @@
 
       const I18N = {
         en: {
-          tagline: 'Minecraft World Companion', navConvert: 'Converter', navSaved: 'Saved', navTools: 'Player Tools', navToolsShort: 'Tools',
+          tagline: 'Minecraft World Companion', navConvert: 'Converter', navSaved: 'Saved', navTools: 'Player Tools', navToolsShort: 'Tools', navMods: 'Mods & Packs', navModsShort: 'Mods',
           mcBanner: 'Built for Survival, Nether Hubs & Base Builders',
           convTitle: 'Portal Coordinate Converter', convSub: 'Instant 1:8 Overworld ↔ Nether portal alignment.',
           dirToNether: 'Overworld → Nether', dirToOverworld: 'Nether → Overworld',
@@ -1325,10 +1408,10 @@
           enchTitle: 'Minecraft Enchantments Guide', enchSub: 'Every enchantment with its benefit, max level, and compatible weapon or gear.',
           potTitle: 'Brewing & Potions Guide', potSub: 'Start with Water Bottle + Nether Wart = Awkward Potion, then add the main ingredient.',
           modRedstone: '+ Redstone = Longer Duration', modGlowstone: '+ Glowstone = Stronger (Level II)', modGunpowder: '+ Gunpowder = Splash Potion',
-          modalAdd: 'Save Location', modalEdit: 'Edit Location', locNameLabel: 'Location Name', dimLabel: 'Dimension', catLabel: 'Category', notesLabel: 'Notes', cancelBtn: 'Cancel', shareMsg: 'Enjoying NetherHub? Share it with your Minecraft squad!', shareBtn: 'Share Site',
+          modsTitle: 'Mods & Resource Packs', modsSub: 'Curated official links for PvP, Building, Performance & Resource Packs (Java & Bedrock).', modCatPvp: 'PvP', modCatBuild: 'Building', modCatPack: 'Resource Packs', modCatPerf: 'Performance', load50Btn: 'Load 50+ Live', modalAdd: 'Save Location', modalEdit: 'Edit Location', locNameLabel: 'Location Name', dimLabel: 'Dimension', catLabel: 'Category', notesLabel: 'Notes', cancelBtn: 'Cancel', shareMsg: 'Enjoying NetherHub? Share it with your Minecraft squad!', shareBtn: 'Share Site',
         },
         ar: {
-          tagline: 'رفيقك في عالم ماين كرافت', navConvert: 'المحول', navSaved: 'المحفوظة', navTools: 'أدوات اللاعب', navToolsShort: 'الأدوات',
+          tagline: 'رفيقك في عالم ماين كرافت', navConvert: 'المحول', navSaved: 'المحفوظة', navTools: 'أدوات اللاعب', navToolsShort: 'الأدوات', navMods: 'المودات', navModsShort: 'المودات',
           mcBanner: 'مصمم للسيرفايفل، بوابات النذر وبناء القواعد',
           convTitle: 'محول إحداثيات البوابات', convSub: 'تحويل فوري بنسبة 1:8 بين العالم العادي والنذر لربط البوابات.',
           dirToNether: 'العالم العادي ← النذر', dirToOverworld: 'النذر ← العالم العادي',
@@ -1359,13 +1442,13 @@
           enchTitle: 'دليل التطويرات (Enchantments)', enchSub: 'كل تطويرة مع فائدتها، أقصى ليفل، وعلى أي سلاح أو أداة تُستعمل.',
           potTitle: 'دليل الجرعات (Potions)', potSub: 'تبدي بزجاجة ماء + Nether Wart = Awkward Potion، وبعدين تضيف المكون الأساسي.',
           modRedstone: '+ Redstone = مدة أطول', modGlowstone: '+ Glowstone = قوة مضاعفة (II)', modGunpowder: '+ Gunpowder = جرعة رمي (Splash)',
-          modalAdd: 'حفظ موقع جديد', modalEdit: 'تعديل الموقع', locNameLabel: 'اسم الموقع', dimLabel: 'البُعد (Dimension)', catLabel: 'التصنيف', notesLabel: 'ملاحظات', cancelBtn: 'إلغاء', shareMsg: 'عجبك الموقع؟ شاركه ويا أصدقائك اللاعبين!', shareBtn: 'مشاركة الرابط',
+          modsTitle: 'المودات والريسورس باكات', modsSub: 'روابط رسمية ومضمونة لمودات الـ PvP، البناء، الفريمات والريسورس باكات (جافا وبيدروك).', modCatPvp: 'PvP قتال', modCatBuild: 'البناء', modCatPack: 'ريسورس باكات', modCatPerf: 'الفريمات والشادرز', load50Btn: 'تحميل 50+ مود مباشر', modalAdd: 'حفظ موقع جديد', modalEdit: 'تعديل الموقع', locNameLabel: 'اسم الموقع', dimLabel: 'البُعد (Dimension)', catLabel: 'التصنيف', notesLabel: 'ملاحظات', cancelBtn: 'إلغاء', shareMsg: 'عجبك الموقع؟ شاركه ويا أصدقائك اللاعبين!', shareBtn: 'مشاركة الرابط',
         },
       };
 
       const state = {
         activeTab: 'convert', activeSubtab: 'calc', edition: 'Java', lang: 'en', direction: 'nether',
-        dimFilter: 'All', searchQuery: '', showRadar: true, enchQuery: '', enchGear: 'All',
+        dimFilter: 'All', searchQuery: '', modCat: 'All', modEd: 'All', modQuery: '', liveMods: {}, liveLoading: false, liveError: '', showRadar: true, enchQuery: '', enchGear: 'All',
         locations: [], todos: [], pendingDeleteId: null, radarPoints: [],
       };
 
@@ -1430,6 +1513,7 @@
           btn.classList.toggle('is-active', btn.dataset.tabBtn === tab);
         });
         if (tab === 'saved') setTimeout(drawRadarMap, 30);
+        else if (tab === 'mods') ensureLiveMods(state.modCat);
         else if (tab === 'tools') { populateDistancePresets(); updateDistanceCalc(); }
       }
 
@@ -1475,6 +1559,7 @@
 
         document.getElementById('saved-search').placeholder = t('searchPlaceholder');
         document.getElementById('ench-search').placeholder = isAr ? 'ابحث عن تطويرة أو سلاح...' : 'Search enchantment or gear...';
+        document.getElementById('mods-search').placeholder = isAr ? 'ابحث عن مود أو ريسورس باك...' : 'Search mods or resource packs...';
         document.getElementById('todo-input').placeholder = isAr ? 'أضف هدفاً (مثال: بناء فارم أيرون)...' : 'Add a world goal (e.g. Build Iron Farm)...';
         document.getElementById('loc-name').placeholder = isAr ? 'مثال: البيت الرئيسي، فارم البليز، قرية' : 'e.g. Main Base, Blaze Farm, Village';
         document.getElementById('loc-notes').placeholder = isAr ? 'مثال: قروي ميندينغ بالداخل' : 'e.g. Mending villager inside';
@@ -1490,6 +1575,7 @@
         renderEnchantments();
         renderPotions();
         renderTodos();
+        renderMods();
       }
 
       let lastConverted = null;
@@ -1735,6 +1821,124 @@
             </div>
             <div><span class="badge" style="color:var(--cyan);">${isAr ? e.gearAr : e.gearEn}</span></div>
             <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">${isAr ? e.benefitAr : e.benefitEn}</p>
+          </article>
+        `).join('');
+      }
+
+      function formatDownloads(n) {
+        if (!n) return '';
+        if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+        if (n >= 1000) return Math.round(n / 1000) + 'K';
+        return String(n);
+      }
+
+      async function fetchModrinthCategory(cat, force = false) {
+        if (!force && state.liveMods[cat]) return;
+        const facetMap = {
+          'PvP': '[["project_type:mod"],["categories:combat"]]',
+          'Building': '[["project_type:mod"],["categories:decoration"]]',
+          'Resource Pack': '[["project_type:resourcepack"]]',
+          'Performance': '[["project_type:mod"],["categories:optimization"]]',
+          'All': '[["project_type:mod","project_type:resourcepack"]]',
+        };
+        const facets = facetMap[cat] || facetMap['All'];
+        state.liveLoading = true;
+        state.liveError = '';
+        renderMods();
+        try {
+          const url = `https://api.modrinth.com/v2/search?facets=${encodeURIComponent(facets)}&index=downloads&limit=50`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const hits = Array.isArray(data.hits) ? data.hits : [];
+          state.liveMods[cat] = hits.map((h) => ({
+            nameEn: h.title,
+            nameAr: h.title,
+            ed: 'Java',
+            cat: cat === 'All' ? (h.project_type === 'resourcepack' ? 'Resource Pack' : 'Performance') : cat,
+            src: 'Modrinth',
+            dl: formatDownloads(h.downloads),
+            url: `https://modrinth.com/${h.project_type}/${h.slug}`,
+            descEn: h.description || 'Official Modrinth project.',
+            descAr: h.description || 'مشروع رسمي على Modrinth.',
+          }));
+        } catch (err) {
+          state.liveError = state.lang === 'ar'
+            ? 'تعذر جلب القائمة المباشرة من Modrinth (يتم عرض القائمة المدمجة).'
+            : 'Live Modrinth feed unavailable — showing built-in curated list.';
+        } finally {
+          state.liveLoading = false;
+          renderMods();
+        }
+      }
+
+      function ensureLiveMods(cat) {
+        if (state.modEd !== 'Bedrock' && !state.liveMods[cat] && !state.liveLoading) {
+          fetchModrinthCategory(cat);
+        }
+      }
+
+      function renderMods() {
+        const isAr = state.lang === 'ar';
+        document.querySelectorAll('.mod-cat-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.modCat === state.modCat));
+        const q = state.modQuery.trim().toLowerCase();
+
+        // Merge built-in curated list + live 50 from Modrinth (deduped by URL)
+        const seen = new Set();
+        const combined = [];
+        const addItem = (m) => {
+          const key = (m.url || '').toLowerCase();
+          if (seen.has(key)) return;
+          seen.add(key);
+          combined.push(m);
+        };
+        MODS_DATA.forEach(addItem);
+        if (state.liveMods[state.modCat]) {
+          state.liveMods[state.modCat].forEach(addItem);
+        } else if (state.modCat === 'All') {
+          Object.values(state.liveMods).forEach((arr) => arr.forEach(addItem));
+        }
+
+        const filtered = combined.filter((m) => {
+          const okCat = state.modCat === 'All' || m.cat === state.modCat;
+          const okEd = state.modEd === 'All' || m.ed === state.modEd;
+          const hay = `${m.nameEn} ${m.nameAr} ${m.descEn} ${m.descAr} ${m.cat} ${m.ed}`.toLowerCase();
+          return okCat && okEd && (!q || hay.includes(q));
+        });
+
+        const statusEl = document.getElementById('mods-status');
+        if (statusEl) {
+          if (state.liveLoading) {
+            statusEl.textContent = isAr ? 'جاري تحميل 50 مود مباشر من Modrinth...' : 'Loading 50 live mods from Modrinth...';
+          } else if (state.liveError) {
+            statusEl.textContent = state.liveError;
+          } else {
+            statusEl.textContent = isAr
+              ? `يتم عرض ${filtered.length} مود وباك`
+              : `Showing ${filtered.length} mods & packs`;
+          }
+        }
+
+        const list = document.getElementById('mods-list');
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="glass-card" style="grid-column:1 / -1;text-align:center;font-size:12px;color:var(--text-muted);">${isAr ? 'لا توجد مودات مطابقة للبحث' : 'No matching mods or packs found.'}</div>`;
+          return;
+        }
+        list.innerHTML = filtered.map((m) => `
+          <article class="loc-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <h3 style="margin:0;font-size:15px;font-weight:700;color:#fff;">${isAr ? m.nameAr : m.nameEn}</h3>
+              <span class="badge" style="color:${m.ed === 'Bedrock' ? 'var(--emerald)' : 'var(--nether-400)'};">${m.ed}</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge" style="color:var(--cyan);">${escapeHtml(m.cat)}</span>
+              <span class="badge">${escapeHtml(m.src)}</span>
+              ${m.dl ? `<span class="badge mono" style="color:var(--amber);">${escapeHtml(m.dl)} DL</span>` : ''}
+            </div>
+            <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.55;">${isAr ? m.descAr : m.descEn}</p>
+            <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none;margin-top:4px;">
+              ${isAr ? 'تحميل من المصدر الرسمي' : 'Official Download'} &nearr;
+            </a>
           </article>
         `).join('');
       }
@@ -2059,6 +2263,10 @@
       document.getElementById('stack-size').addEventListener('change', updateStackCalc);
       document.getElementById('ench-search').addEventListener('input', (e) => { state.enchQuery = e.target.value; renderEnchantments(); });
       document.getElementById('ench-gear-filter').addEventListener('change', (e) => { state.enchGear = e.target.value; renderEnchantments(); });
+      document.getElementById('mods-search').addEventListener('input', (e) => { state.modQuery = e.target.value; renderMods(); });
+      document.getElementById('mods-ed-filter').addEventListener('change', (e) => { state.modEd = e.target.value; renderMods(); });
+      document.querySelectorAll('.mod-cat-btn').forEach((b) => b.addEventListener('click', () => { state.modCat = b.dataset.modCat; renderMods(); ensureLiveMods(state.modCat); }));
+      document.getElementById('fetch-50-mods-btn').addEventListener('click', () => fetchModrinthCategory(state.modCat, true));
 
       ['sh-x1', 'sh-z1', 'sh-a1', 'sh-x2', 'sh-z2', 'sh-a2'].forEach((id) => document.getElementById(id).addEventListener('input', updateStronghold));
       document.getElementById('sh-save-btn').addEventListener('click', () => {
