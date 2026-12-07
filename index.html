@@ -1113,6 +1113,10 @@
 
   <!-- Footer -->
   <footer class="site-footer">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--bg-900);border:1px solid var(--border);margin-bottom:4px;">
+      <span data-i18n="shareMsg" style="font-size:12px;color:var(--text-muted);font-weight:600;">Enjoying NetherHub? Share it with your Minecraft squad!</span>
+      <button type="button" id="share-site-btn" class="btn-primary" style="padding:6px 12px;font-size:11px;" data-i18n="shareBtn">Share Site</button>
+    </div>
     <div class="footer-pill">
       <svg viewBox="0 0 16 16" width="16" height="16" class="mc-pixel" aria-hidden="true">
         <rect width="16" height="16" fill="#7d7d7d"/>
@@ -1321,7 +1325,7 @@
           enchTitle: 'Minecraft Enchantments Guide', enchSub: 'Every enchantment with its benefit, max level, and compatible weapon or gear.',
           potTitle: 'Brewing & Potions Guide', potSub: 'Start with Water Bottle + Nether Wart = Awkward Potion, then add the main ingredient.',
           modRedstone: '+ Redstone = Longer Duration', modGlowstone: '+ Glowstone = Stronger (Level II)', modGunpowder: '+ Gunpowder = Splash Potion',
-          modalAdd: 'Save Location', modalEdit: 'Edit Location', locNameLabel: 'Location Name', dimLabel: 'Dimension', catLabel: 'Category', notesLabel: 'Notes', cancelBtn: 'Cancel',
+          modalAdd: 'Save Location', modalEdit: 'Edit Location', locNameLabel: 'Location Name', dimLabel: 'Dimension', catLabel: 'Category', notesLabel: 'Notes', cancelBtn: 'Cancel', shareMsg: 'Enjoying NetherHub? Share it with your Minecraft squad!', shareBtn: 'Share Site',
         },
         ar: {
           tagline: 'رفيقك في عالم ماين كرافت', navConvert: 'المحول', navSaved: 'المحفوظة', navTools: 'أدوات اللاعب', navToolsShort: 'الأدوات',
@@ -1355,7 +1359,7 @@
           enchTitle: 'دليل التطويرات (Enchantments)', enchSub: 'كل تطويرة مع فائدتها، أقصى ليفل، وعلى أي سلاح أو أداة تُستعمل.',
           potTitle: 'دليل الجرعات (Potions)', potSub: 'تبدي بزجاجة ماء + Nether Wart = Awkward Potion، وبعدين تضيف المكون الأساسي.',
           modRedstone: '+ Redstone = مدة أطول', modGlowstone: '+ Glowstone = قوة مضاعفة (II)', modGunpowder: '+ Gunpowder = جرعة رمي (Splash)',
-          modalAdd: 'حفظ موقع جديد', modalEdit: 'تعديل الموقع', locNameLabel: 'اسم الموقع', dimLabel: 'البُعد (Dimension)', catLabel: 'التصنيف', notesLabel: 'ملاحظات', cancelBtn: 'إلغاء',
+          modalAdd: 'حفظ موقع جديد', modalEdit: 'تعديل الموقع', locNameLabel: 'اسم الموقع', dimLabel: 'البُعد (Dimension)', catLabel: 'التصنيف', notesLabel: 'ملاحظات', cancelBtn: 'إلغاء', shareMsg: 'عجبك الموقع؟ شاركه ويا أصدقائك اللاعبين!', shareBtn: 'مشاركة الرابط',
         },
       };
 
@@ -2079,6 +2083,17 @@
         if (tog) { const item = state.todos.find((x) => x.id === tog.dataset.todoToggle); if (item) { item.done = !item.done; saveTodosToStorage(); renderTodos(); } return; }
         const del = e.target.closest('[data-todo-del]');
         if (del) { state.todos = state.todos.filter((x) => x.id !== del.dataset.todoDel); saveTodosToStorage(); renderTodos(); }
+      });
+
+      document.getElementById('share-site-btn').addEventListener('click', async () => {
+        const shareUrl = 'https://netherhub-app.github.io/netherhub-app/';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'NetherHub | Minecraft Companion', url: shareUrl });
+            return;
+          } catch (e) {}
+        }
+        copyText(shareUrl, state.lang === 'ar' ? 'تم نسخ رابط الموقع!' : 'Site link copied!');
       });
 
       initPwaManifest();
