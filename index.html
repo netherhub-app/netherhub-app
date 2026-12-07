@@ -561,20 +561,26 @@
       font-weight: 600;
     }
 
-    /* Mobile Bottom Nav */
+    /* Mobile Bottom Nav — iOS Liquid Glass Floating Capsule */
     .mobile-nav {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
       z-index: 30;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
-      padding: 6px 6px;
-      background: rgba(7, 5, 12, 0.96);
-      border-top: 1px solid var(--border);
-      backdrop-filter: blur(12px);
+      padding: 6px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(32, 22, 52, 0.52), rgba(14, 10, 24, 0.62));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1px rgba(168, 85, 247, 0.22);
     }
     @media (min-width: 768px) { .mobile-nav { display: none; } }
     .nav-btn-mobile {
@@ -582,14 +588,21 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 6px 4px;
-      border-radius: 10px;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 20px;
       font-size: 11px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: rgba(246, 242, 255, 0.72);
+      transition: all 0.2s ease;
     }
-    .nav-btn-mobile.is-active { background: rgba(147, 51, 234, 0.25); color: var(--nether-400); }
+    .nav-btn-mobile.is-active {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.48), rgba(192, 132, 252, 0.22));
+      color: #ffffff;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 4px 14px rgba(147, 51, 234, 0.35);
+    }
 
     /* Modal & Toast */
     .modal-backdrop {
@@ -1317,6 +1330,18 @@
         { nameEn: 'Truly Vanilla RTX', nameAr: 'باك Truly Vanilla RTX', ed: 'Bedrock', cat: 'Performance', src: 'MCPEDL', url: 'https://mcpedl.com/truly-vanilla-rtx/', descEn: 'Realistic ray-traced lighting & reflections for Bedrock RTX devices.', descAr: 'إضاءة وانعكاسات واقعية جداً لأجهزة البيدروك الداعمة للـ RTX.' },
         { nameEn: 'Dark Visuals (Bedrock)', nameAr: 'باك Dark Visuals للبيدروك', ed: 'Bedrock', cat: 'Resource Pack', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/dark-visuals-resource-pack', descEn: 'Moody atmospheric lighting & Vibrant Visuals pack for Bedrock.', descAr: 'إضاءة داكنة وأجواء سينمائية مخصصة لميزة Vibrant Visuals بالبيدروك.' },
         { nameEn: 'Durability Tools Viewer', nameAr: 'مود متانة الأدوات للبيدروك', ed: 'Bedrock', cat: 'PvP', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/durability-tools-viewer', descEn: 'Shows exact durability numbers on armor & tools during PvP.', descAr: 'يعرضلك رقم متانة الدروع والأسلحة بالضبط حتى ما تنكسر بنص القتال.' },
+        { nameEn: 'Better on Bedrock', nameAr: 'مود Better on Bedrock', ed: 'Bedrock', cat: 'Building', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/addons/better-on-bedrock', descEn: 'Massive Bedrock overhaul adding new biomes, bosses, quests & building blocks.', descAr: 'أضخم مود للبيدروك يضيف بايومات وزعماء وأدوات وبلوكات بناء جديدة.' },
+        { nameEn: "Wan's Vein-Capitator", nameAr: 'مود التكسير السريع Vein-Capitator', ed: 'Bedrock', cat: 'Building', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/addons/wans-vein-capitator', descEn: 'Mine entire ore veins and chop whole trees in one hit.', descAr: 'يكسر عرق الأورات كامل أو يقطع الشجرة كلها بضربة وحدة لتسريع البناء.' },
+        { nameEn: 'Simple Waystones (Bedrock)', nameAr: 'مود التنقل السريع Waystones', ed: 'Bedrock', cat: 'Building', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/addons/simple-waystone', descEn: 'Adds craftable Waystones to teleport between your bases easily.', descAr: 'يضيف أحجار تنقل سريعة تربط بين بيتك والفارمات بضغطة وحدة.' },
+        { nameEn: 'OTG Backpack v1', nameAr: 'مود الحقائب OTG Backpack', ed: 'Bedrock', cat: 'Building', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/addons/otg-backpack-v1', descEn: 'Carry extra building blocks & loot in portable backpacks.', descAr: 'حقائب إضافية تحمل بيها بلوكات البناء والغنائم بالرحلات الطويلة.' },
+        { nameEn: 'Immersive Aircraft (Bedrock)', nameAr: 'مود الطائرات Immersive Aircraft', ed: 'Bedrock', cat: 'Building', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/addons/immersive-aircraft-bedrock-port-official', descEn: 'Craftable planes & airships to explore your Bedrock world.', descAr: 'طائرات ومناطيد تصنعها بالسيرفايفل حتى تستكشف عالمك من الجو.' },
+        { nameEn: 'FPS Optimizer (Bedrock)', nameAr: 'باك رفع الفريمات FPS Boost', ed: 'Bedrock', cat: 'Performance', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/fps-optimizer-fps-boost', descEn: 'Optimizes particles and textures to boost Bedrock FPS in PvP.', descAr: 'يخفف المؤثرات والبارتكلز حتى يرفع الفريمات ويشيل اللاك بالقتال.' },
+        { nameEn: "Ty-el's Settings Overlay UI", nameAr: 'باك Ty-el لواجهة الـ PvP', ed: 'Bedrock', cat: 'PvP', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/the-ty-els-settings-overlay-ui-pack', descEn: 'Quick HUD toggles for perspective, FOV & settings without pausing.', descAr: 'اختصارات سريعة لتغيير الكاميرا والـ FOV والإعدادات بنص القتال.' },
+        { nameEn: 'UI Utils (Bedrock)', nameAr: 'باك UI Utils للبيدروك', ed: 'Bedrock', cat: 'PvP', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/ui-utils', descEn: 'Brings clean Java-style HUD & utility overlays to Bedrock.', descAr: 'ينطيك واجهة ومميزات قريبة من الجافا لسهولة التحكم باللعب.' },
+        { nameEn: 'Vibrant Visuals Full Bright', nameAr: 'باك الرؤية الليلية FullBright', ed: 'Bedrock', cat: 'PvP', src: 'MCPEDL', url: 'https://mcpedl.com/full-bright-night-vision/', descEn: 'See clearly in dark caves and at night without torches.', descAr: 'تخليك تشوف بالكهوف المظلمة وبالليل بوضوح تام بدون شمعات.' },
+        { nameEn: 'Prizma PBR Deferred Pack', nameAr: 'شادر Prizma PBR للبيدروك', ed: 'Bedrock', cat: 'Resource Pack', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/prizma-pbr-deferred-pack', descEn: 'Next-gen PBR lighting, shadows & water reflections for Bedrock.', descAr: 'إضاءة واقعية وظلال وانعكاسات مي رهيبة لنسخة البيدروك.' },
+        { nameEn: 'ThreeD Player Skin', nameAr: 'باك السكن ثلاثي الأبعاد 3D', ed: 'Bedrock', cat: 'Resource Pack', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/threed-player-skin', descEn: 'Turns your flat second skin layer into crisp 3D armor/clothes.', descAr: 'يحوّل الطبقة الثانية من سكنك إلى مجسم ثلاثي الأبعاد بارز.' },
+        { nameEn: 'Aesthetic Sounds v1', nameAr: 'باك الأصوات الواقعية Aesthetic', ed: 'Bedrock', cat: 'Resource Pack', src: 'CurseForge', url: 'https://www.curseforge.com/minecraft-bedrock/texture-packs/aesthetic-sounds-v1', descEn: 'Replaces harsh sounds with relaxing ambient UI & nature audio.', descAr: 'يبدّل الأصوات المزعجة بأصوات هادئة ومريحة للأعصاب.' },
 
         // Extra Java Performance, Shaders, Building & PvP
         { nameEn: 'Lithium', nameAr: 'مود Lithium (تسريع السيرفر)', ed: 'Java', cat: 'Performance', src: 'Modrinth', url: 'https://modrinth.com/mod/lithium', descEn: 'Optimizes game physics, mob AI & chunk loading without changing vanilla.', descAr: 'يحسّن أداء اللعبة والوحوش والـ TPS بدون ما يغير أي شي بقواعد اللعبة.' },
