@@ -962,6 +962,7 @@
       <div class="subtabs-bar">
         <button type="button" data-subtab-btn="calc" class="subtab-btn is-active" data-i18n="subCalc">Calculators</button>
         <button type="button" data-subtab-btn="circle" class="subtab-btn" data-i18n="subCircle">Circle Builder</button>
+        <button type="button" data-subtab-btn="builds" class="subtab-btn" data-i18n="subBuilds">Build Studio</button>
         <button type="button" data-subtab-btn="todo" class="subtab-btn" data-i18n="subTodo">World To-Do</button>
         <button type="button" data-subtab-btn="enchants" class="subtab-btn" data-i18n="subEnchants">Enchantments</button>
         <button type="button" data-subtab-btn="potions" class="subtab-btn" data-i18n="subPotions">Potions</button>
@@ -1071,6 +1072,34 @@
             <canvas id="circle-canvas" width="320" height="320" style="width:100%;max-width:340px;height:auto;aspect-ratio:1/1;display:block;"></canvas>
           </div>
           <p id="circle-summary" class="card-sub" style="text-align:center;margin:0;"></p>
+        </div>
+      </div>
+
+      <!-- SUBTAB: BUILD STUDIO -->
+      <div id="subpanel-builds" class="subtab-panel">
+        <div class="glass-card" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card-head" style="margin-bottom:0;">
+            <div>
+              <h2 class="card-title" data-i18n="buildsTitle">Wall &amp; Palette Designer</h2>
+              <p class="card-sub" data-i18n="buildsSub">Authentic 16x16 block layouts showing exact wall structure, pillars, windows &amp; lighting.</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="builds-grid-btn" class="btn-secondary" style="font-size:11px;padding:6px 10px;" data-i18n="buildsGridBtn">Grid: ON</button>
+              <button type="button" id="builds-copy-btn" class="btn-secondary" style="font-size:11px;padding:6px 10px;" data-i18n="buildsCopyBtn">Copy Materials</button>
+            </div>
+          </div>
+
+          <div id="builds-style-pills" class="filter-row"></div>
+
+          <div class="radar-wrap" style="padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px;">
+            <canvas id="builds-canvas" width="432" height="336" style="width:100%;max-width:432px;height:auto;aspect-ratio:9/7;display:block;border-radius:10px;image-rendering:pixelated;cursor:pointer;"></canvas>
+            <div id="builds-inspector" class="sub-box" style="width:100%;max-width:432px;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:12px;"></div>
+          </div>
+
+          <div>
+            <h3 class="field-label" style="margin-bottom:8px;" data-i18n="buildsMatTitle">Blocks Used in This Wall</h3>
+            <div id="builds-materials" class="grid-2"></div>
+          </div>
         </div>
       </div>
 
@@ -1496,7 +1525,7 @@
           noMatchTitle: 'No matching locations', noMatchSub: 'Try clearing your search or switching the dimension filter.',
           emptyTitle: 'No saved locations yet', emptySub: 'Save your bases, villages, farms, and Nether portals so you never lose them.',
           addFirstBtn: '+ Add First Location', loadSamplesBtn: 'Load Sample World', deleteConfirm: 'Delete this location?', yes: 'Yes', no: 'No', copyBtn: 'Copy',
-          subCalc: 'Calculators', subCircle: 'Circle Builder', subTodo: 'World To-Do', subEnchants: 'Enchantments', subPotions: 'Potions',
+          subCalc: 'Calculators', subCircle: 'Circle Builder', subBuilds: 'Build Studio', subTodo: 'World To-Do', subEnchants: 'Enchantments', subPotions: 'Potions',
           distTitle: 'Distance & Travel Time Calculator', distSub: 'Measure block distance between two coordinates and compare travel speeds.',
           pointA: 'Point A', pointB: 'Point B', pickSaved: 'Pick saved...', blockDist: 'Block Distance', sprint: 'Sprint', elytra: 'Elytra Flight', iceBoat: 'Nether Ice Boat',
           chunkTitle: 'Chunk & Region Finder', chunkSub: 'Great for Bedrock players finding chunk borders for farms.',
@@ -1504,6 +1533,7 @@
           stackTitle: 'Stack & Shulker Calculator', stackSub: 'Convert item counts into Shulker Boxes & stacks.',
           totalItems: 'Total Items', stackSize: 'Stack Size', shulkersLabel: 'Shulker Boxes (27 slots):', stacksLabel: 'Stacks', looseLabel: 'Loose Items:',
           circleTitle: 'Minecraft Circle Builder', circleSub: 'Generate an exact block-by-block circle for towers, domes & Nether Hubs.', circleDiameter: 'Diameter (Blocks):', circleModeLabel: 'Style', circleHollow: 'Hollow (Walls / Towers)', circleFilled: 'Filled (Floors / Platforms)',
+          buildsTitle: 'Wall & Palette Designer', buildsSub: '16x16 block blueprints showing exact wall structure, pillars, windows & lighting.', buildsGridBtn: 'Grid: ON', buildsGridOff: 'Grid: OFF', buildsCopyBtn: 'Copy Materials', buildsMatTitle: 'Blocks Used in This Wall (1 Segment)', buildsHint: 'Tap any block in the wall above to see its name and role.',
           todoTitle: 'World Projects Checklist', todoSub: 'Track your survival goals, farms, and builds in this world.', todoAddBtn: '+ Add Goal',
           enchTitle: 'Minecraft Enchantments Guide', enchSub: 'Every enchantment with its benefit, max level, and compatible weapon or gear.',
           potTitle: 'Brewing & Potions Guide', potSub: 'Start with Water Bottle + Nether Wart = Awkward Potion, then add the main ingredient.',
@@ -1530,7 +1560,7 @@
           noMatchTitle: 'لا توجد نتائج مطابقة', noMatchSub: 'جرب مسح البحث أو تغيير فلتر البُعد.',
           emptyTitle: 'ماكو مواقع محفوظة بعد', emptySub: 'احفظ بيتك، القرى، الفارمات وبوابات النذر حتى ما تضيعها.',
           addFirstBtn: '+ إضافة أول موقع', loadSamplesBtn: 'تجربة بأمثلة جاهزة', deleteConfirm: 'تحذف هذا الموقع؟', yes: 'نعم', no: 'لا', copyBtn: 'نسخ',
-          subCalc: 'الحاسبات', subCircle: 'مخطط الدوائر', subTodo: 'مهام العالم', subEnchants: 'التطويرات', subPotions: 'الجرعات',
+          subCalc: 'الحاسبات', subCircle: 'مخطط الدوائر', subBuilds: 'مخطط البناء', subTodo: 'مهام العالم', subEnchants: 'التطويرات', subPotions: 'الجرعات',
           distTitle: 'حاسبة المسافة ووقت السفر', distSub: 'احسب المسافة بالبلوكات بين نقطتين وقارن سرعة السفر.',
           pointA: 'النقطة أ', pointB: 'النقطة ب', pickSaved: 'اختر محفوظ...', blockDist: 'المسافة بالبلوكات', sprint: 'ركض', elytra: 'طيران إليترا', iceBoat: 'قارب على الثلج بالنذر',
           chunkTitle: 'محدد الـ Chunk والمنطقة', chunkSub: 'مفيد للاعبي البيدروك لمعرفة حدود الـ Chunk لبناء الفارمات.',
@@ -1538,6 +1568,7 @@
           stackTitle: 'حاسبة الستاك والـ Shulker', stackSub: 'حوّل عدد الأغراض إلى صناديق شولكر وستاكات.',
           totalItems: 'مجموع الأغراض', stackSize: 'حجم الستاك', shulkersLabel: 'صناديق Shulker (27 خانة):', stacksLabel: 'ستاكات', looseLabel: 'الباقي:',
           circleTitle: 'مخطط الدوائر للبناء', circleSub: 'ارسم دائرة مضبوطة بلوكة ببلوكة لبناء الأبراج، القباب، والـ Nether Hub.', circleDiameter: 'قطر الدائرة (بالبلوكات):', circleModeLabel: 'النوع', circleHollow: 'مفرغة (للجدران والأبراج)', circleFilled: 'ممتلئة (للأرضيات)',
+          buildsTitle: 'مخطط تنسيق الجدران والبلوكات', buildsSub: 'تصاميم جدران حقيقية ببلوكات 16×16 توضح الأساس، الأعمدة، الشبابيك والإضاءة.', buildsGridBtn: 'الشبكة: مفعلة', buildsGridOff: 'الشبكة: مخفية', buildsCopyBtn: 'نسخ المواد', buildsMatTitle: 'البلوكات المطلوبة لهذا الجدار (قطعة واحدة)', buildsHint: 'اضغط على أي بلوكة بالجدار فوك حتى تعرف اسمها ومكانها بالبناء.',
           todoTitle: 'قائمة مهام ومشاريع العالم', todoSub: 'سجّل أهدافك بالعالم مثل الفارمات وقتل التنين وتابع تقدمك.', todoAddBtn: '+ إضافة هدف',
           enchTitle: 'دليل التطويرات (Enchantments)', enchSub: 'كل تطويرة مع فائدتها، أقصى ليفل، وعلى أي سلاح أو أداة تُستعمل.',
           potTitle: 'دليل الجرعات (Potions)', potSub: 'تبدي بزجاجة ماء + Nether Wart = Awkward Potion، وبعدين تضيف المكون الأساسي.',
@@ -1547,7 +1578,7 @@
       };
 
       const state = {
-        activeTab: 'convert', activeSubtab: 'calc', edition: 'Java', lang: 'en', direction: 'nether',
+        activeTab: 'convert', activeSubtab: 'calc', buildStyle: 'medieval', buildGrid: true, buildSelectedCell: null, edition: 'Java', lang: 'en', direction: 'nether',
         dimFilter: 'All', searchQuery: '', modCat: 'All', modEd: 'All', modQuery: '', liveMods: {}, liveLoading: false, liveError: '', arCache: {}, arTranslating: false, showRadar: true, enchQuery: '', enchGear: 'All',
         locations: [], todos: [], pendingDeleteId: null, radarPoints: [],
       };
@@ -1707,6 +1738,7 @@
         state.activeSubtab = subtab;
         document.querySelectorAll('.subtab-panel').forEach((el) => el.classList.toggle('active', el.id === 'subpanel-' + subtab));
         document.querySelectorAll('.subtab-btn').forEach((btn) => btn.classList.toggle('is-active', btn.dataset.subtabBtn === subtab));
+        if (subtab === 'builds' && typeof renderBuilds === 'function') renderBuilds();
       }
 
       function setEdition(ed) {
@@ -1748,6 +1780,7 @@
         updateStackCalc();
         renderEnchantments();
         renderPotions();
+        if (typeof renderBuilds === 'function') renderBuilds();
         renderTodos();
         renderMods();
         updateAuthUI();
@@ -2594,6 +2627,474 @@
         document.getElementById('auth-modal').classList.add('hidden');
         showToast(state.lang === 'ar' ? 'تم تسجيل الخروج' : 'Signed out');
       });
+
+
+      // ==================== BUILD STUDIO (16x16 PIXEL-ART WALL DESIGNER) ====================
+      const MC_BLOCKS = {
+        air: { en: 'Air (Sky)', ar: 'فراغ (سماء)', roleEn: 'Opening', roleAr: 'فتحة' },
+        oak_log: { en: 'Oak Log', ar: 'جذع بلوط (Oak Log)', roleEn: 'Corner Pillars', roleAr: 'الأعمدة الجانبية' },
+        stripped_oak_log: { en: 'Stripped Oak Log', ar: 'جذع بلوط مقشر', roleEn: 'Top Beam', roleAr: 'الجسر العلوي' },
+        oak_planks: { en: 'Oak Planks', ar: 'خشب البلوط (Planks)', roleEn: 'Main Wall', roleAr: 'الجدار الرئيسي' },
+        spruce_planks: { en: 'Spruce Planks', ar: 'خشب التنوب الغامق', roleEn: 'Accent Trim', roleAr: 'تطعيم الجدار' },
+        stripped_spruce_log: { en: 'Stripped Spruce Log', ar: 'جذع تنوب مقشر', roleEn: 'Support Beam', roleAr: 'دعامة خشبية' },
+        stone_bricks: { en: 'Stone Bricks', ar: 'طوب حجري (Stone Bricks)', roleEn: 'Foundation', roleAr: 'الأساس' },
+        mossy_stone_bricks: { en: 'Mossy Stone Bricks', ar: 'طوب حجري مطحلب', roleEn: 'Weathered Wall', roleAr: 'جدار قديم' },
+        cobblestone: { en: 'Cobblestone', ar: 'حجر مكسر (Cobblestone)', roleEn: 'Base Mix', roleAr: 'قاعدة الجدار' },
+        mossy_cobblestone: { en: 'Mossy Cobblestone', ar: 'حجر مكسر مطحلب', roleEn: 'Mossy Base', roleAr: 'قاعدة مطحلبة' },
+        deepslate_bricks: { en: 'Deepslate Bricks', ar: 'طوب ديبسليت', roleEn: 'Castle Wall', roleAr: 'جدار القلعة' },
+        deepslate_tiles: { en: 'Deepslate Tiles', ar: 'بلاط ديبسليت', roleEn: 'Cornice Trim', roleAr: 'حافة علوية' },
+        polished_deepslate: { en: 'Polished Deepslate', ar: 'ديبسليت مصقول', roleEn: 'Pillars & Merlons', roleAr: 'الأعمدة والشرفات' },
+        smooth_quartz: { en: 'Smooth Quartz', ar: 'كوارتز ناعم', roleEn: 'Modern Frame', roleAr: 'الإطار المودرن' },
+        white_concrete: { en: 'White Concrete', ar: 'كونكريت أبيض', roleEn: 'Clean Wall', roleAr: 'الجدار الأبيض' },
+        blackstone_bricks: { en: 'Polished Blackstone Bricks', ar: 'طوب بلاكستون مصقول', roleEn: 'Base & Pillars', roleAr: 'الأساس والأعمدة' },
+        nether_bricks: { en: 'Nether Bricks', ar: 'طوب النذر', roleEn: 'Fortress Wall', roleAr: 'جدار النذر' },
+        red_nether_bricks: { en: 'Red Nether Bricks', ar: 'طوب النذر الأحمر', roleEn: 'Arch & Trim', roleAr: 'القوس والزينة' },
+        gilded_blackstone: { en: 'Gilded Blackstone', ar: 'بلاكستون مذهب', roleEn: 'Gold Accent', roleAr: 'تطعيم ذهبي' },
+        dark_prismarine: { en: 'Dark Prismarine', ar: 'بريزمارين غامق', roleEn: 'Frame & Pillars', roleAr: 'الإطار والأعمدة' },
+        prismarine_bricks: { en: 'Prismarine Bricks', ar: 'طوب البريزمارين', roleEn: 'Ocean Wall', roleAr: 'جدار المعبد' },
+        sea_lantern: { en: 'Sea Lantern', ar: 'فانوس البحر (Sea Lantern)', roleEn: 'Lighting', roleAr: 'إضاءة مائية' },
+        glass_pane: { en: 'Glass Pane', ar: 'زجاج (Glass Pane)', roleEn: 'Window', roleAr: 'الشباك' },
+        cyan_glass: { en: 'Cyan Stained Glass', ar: 'زجاج سمائي', roleEn: 'Ocean Window', roleAr: 'شباك سمائي' },
+        iron_bars: { en: 'Iron Bars', ar: 'قضبان حديد (Iron Bars)', roleEn: 'Arrow Slit', roleAr: 'فتحة حصن' },
+        lantern: { en: 'Lantern', ar: 'فانوس (Lantern)', roleEn: 'Warm Light', roleAr: 'إضاءة دافئة' },
+        soul_lantern: { en: 'Soul Lantern', ar: 'فانوس الأرواح الأزرق', roleEn: 'Soul Light', roleAr: 'إضاءة زرقاء' },
+        mud_bricks: { en: 'Mud Bricks', ar: 'طوب طيني (Mud Bricks)', roleEn: 'Desert Wall', roleAr: 'جدار طيني' },
+        smooth_sandstone: { en: 'Smooth Sandstone', ar: 'حجر رملي ناعم', roleEn: 'Base & Trim', roleAr: 'الأساس والحافة' },
+        moss_block: { en: 'Moss Block', ar: 'بلوكة طحلب (Moss)', roleEn: 'Overgrowth', roleAr: 'نباتات متسلقة' },
+        smooth_stone: { en: 'Smooth Stone', ar: 'حجر ناعم (Smooth Stone)', roleEn: 'Light Top', roleAr: 'الجزء العلوي' }
+      };
+
+      const BUILD_STYLES = [
+        {
+          id: 'medieval',
+          en: 'Medieval Oak & Stone',
+          ar: 'بيت قروي (خشب وحجر)',
+          grid: [
+            ['oak_log','stripped_oak_log','stripped_oak_log','stripped_oak_log','stripped_oak_log','stripped_oak_log','stripped_oak_log','stripped_oak_log','oak_log'],
+            ['oak_log','lantern','oak_planks','oak_planks','oak_planks','oak_planks','oak_planks','lantern','oak_log'],
+            ['oak_log','oak_planks','oak_planks','glass_pane','glass_pane','glass_pane','oak_planks','oak_planks','oak_log'],
+            ['oak_log','oak_planks','oak_planks','glass_pane','glass_pane','glass_pane','oak_planks','oak_planks','oak_log'],
+            ['oak_log','oak_planks','oak_planks','spruce_planks','spruce_planks','spruce_planks','oak_planks','oak_planks','oak_log'],
+            ['oak_log','stone_bricks','cobblestone','stone_bricks','stone_bricks','cobblestone','stone_bricks','cobblestone','oak_log'],
+            ['stone_bricks','stone_bricks','cobblestone','stone_bricks','cobblestone','stone_bricks','stone_bricks','cobblestone','stone_bricks']
+          ]
+        },
+        {
+          id: 'deepslate',
+          en: 'Deepslate Castle',
+          ar: 'قلعة ديبسليت',
+          grid: [
+            ['polished_deepslate','air','polished_deepslate','air','polished_deepslate','air','polished_deepslate','air','polished_deepslate'],
+            ['polished_deepslate','deepslate_tiles','deepslate_tiles','deepslate_tiles','deepslate_tiles','deepslate_tiles','deepslate_tiles','deepslate_tiles','polished_deepslate'],
+            ['polished_deepslate','soul_lantern','deepslate_bricks','deepslate_bricks','iron_bars','deepslate_bricks','deepslate_bricks','soul_lantern','polished_deepslate'],
+            ['polished_deepslate','deepslate_bricks','deepslate_bricks','deepslate_bricks','iron_bars','deepslate_bricks','deepslate_bricks','deepslate_bricks','polished_deepslate'],
+            ['polished_deepslate','deepslate_bricks','deepslate_bricks','deepslate_bricks','iron_bars','deepslate_bricks','deepslate_bricks','deepslate_bricks','polished_deepslate'],
+            ['polished_deepslate','deepslate_bricks','deepslate_tiles','deepslate_bricks','deepslate_bricks','deepslate_bricks','deepslate_tiles','deepslate_bricks','polished_deepslate'],
+            ['polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate']
+          ]
+        },
+        {
+          id: 'modern',
+          en: 'Modern Quartz Villa',
+          ar: 'بيت مودرن (كوارتز)',
+          grid: [
+            ['smooth_quartz','smooth_quartz','smooth_quartz','smooth_quartz','smooth_quartz','smooth_quartz','smooth_quartz','smooth_quartz','smooth_quartz'],
+            ['smooth_quartz','spruce_planks','white_concrete','sea_lantern','white_concrete','sea_lantern','white_concrete','spruce_planks','smooth_quartz'],
+            ['smooth_quartz','spruce_planks','glass_pane','glass_pane','glass_pane','glass_pane','glass_pane','spruce_planks','smooth_quartz'],
+            ['smooth_quartz','spruce_planks','glass_pane','glass_pane','glass_pane','glass_pane','glass_pane','spruce_planks','smooth_quartz'],
+            ['smooth_quartz','spruce_planks','glass_pane','glass_pane','glass_pane','glass_pane','glass_pane','spruce_planks','smooth_quartz'],
+            ['smooth_quartz','white_concrete','white_concrete','white_concrete','white_concrete','white_concrete','white_concrete','white_concrete','smooth_quartz'],
+            ['polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate','polished_deepslate']
+          ]
+        },
+        {
+          id: 'nether',
+          en: 'Nether Fortress',
+          ar: 'قلعة النذر',
+          grid: [
+            ['red_nether_bricks','air','red_nether_bricks','air','gilded_blackstone','air','red_nether_bricks','air','red_nether_bricks'],
+            ['blackstone_bricks','red_nether_bricks','red_nether_bricks','red_nether_bricks','red_nether_bricks','red_nether_bricks','red_nether_bricks','red_nether_bricks','blackstone_bricks'],
+            ['blackstone_bricks','lantern','nether_bricks','iron_bars','nether_bricks','iron_bars','nether_bricks','lantern','blackstone_bricks'],
+            ['blackstone_bricks','nether_bricks','nether_bricks','iron_bars','gilded_blackstone','iron_bars','nether_bricks','nether_bricks','blackstone_bricks'],
+            ['blackstone_bricks','nether_bricks','nether_bricks','nether_bricks','nether_bricks','nether_bricks','nether_bricks','nether_bricks','blackstone_bricks'],
+            ['gilded_blackstone','nether_bricks','nether_bricks','red_nether_bricks','red_nether_bricks','red_nether_bricks','nether_bricks','nether_bricks','gilded_blackstone'],
+            ['blackstone_bricks','blackstone_bricks','blackstone_bricks','blackstone_bricks','blackstone_bricks','blackstone_bricks','blackstone_bricks','blackstone_bricks','blackstone_bricks']
+          ]
+        },
+        {
+          id: 'ocean',
+          en: 'Ocean Prismarine',
+          ar: 'معبد المحيط',
+          grid: [
+            ['dark_prismarine','dark_prismarine','sea_lantern','dark_prismarine','dark_prismarine','dark_prismarine','sea_lantern','dark_prismarine','dark_prismarine'],
+            ['dark_prismarine','prismarine_bricks','prismarine_bricks','prismarine_bricks','sea_lantern','prismarine_bricks','prismarine_bricks','prismarine_bricks','dark_prismarine'],
+            ['dark_prismarine','prismarine_bricks','cyan_glass','cyan_glass','prismarine_bricks','cyan_glass','cyan_glass','prismarine_bricks','dark_prismarine'],
+            ['dark_prismarine','prismarine_bricks','cyan_glass','cyan_glass','sea_lantern','cyan_glass','cyan_glass','prismarine_bricks','dark_prismarine'],
+            ['dark_prismarine','prismarine_bricks','prismarine_bricks','prismarine_bricks','prismarine_bricks','prismarine_bricks','prismarine_bricks','prismarine_bricks','dark_prismarine'],
+            ['dark_prismarine','sea_lantern','prismarine_bricks','prismarine_bricks','prismarine_bricks','prismarine_bricks','prismarine_bricks','sea_lantern','dark_prismarine'],
+            ['dark_prismarine','dark_prismarine','dark_prismarine','dark_prismarine','dark_prismarine','dark_prismarine','dark_prismarine','dark_prismarine','dark_prismarine']
+          ]
+        },
+        {
+          id: 'desert_moss',
+          en: 'Desert & Lush Ruin',
+          ar: 'طين وصحراء مزخرف',
+          grid: [
+            ['moss_block','moss_block','air','smooth_sandstone','smooth_sandstone','smooth_sandstone','air','moss_block','moss_block'],
+            ['stripped_spruce_log','moss_block','mud_bricks','mud_bricks','lantern','mud_bricks','mud_bricks','mossy_stone_bricks','stripped_spruce_log'],
+            ['stripped_spruce_log','mud_bricks','mud_bricks','iron_bars','mud_bricks','iron_bars','mud_bricks','mud_bricks','stripped_spruce_log'],
+            ['stripped_spruce_log','mud_bricks','mud_bricks','iron_bars','mud_bricks','iron_bars','mud_bricks','mossy_stone_bricks','stripped_spruce_log'],
+            ['stripped_spruce_log','mossy_stone_bricks','mud_bricks','mud_bricks','mud_bricks','mud_bricks','mossy_stone_bricks','mud_bricks','stripped_spruce_log'],
+            ['smooth_sandstone','mossy_cobblestone','mud_bricks','mud_bricks','mud_bricks','mud_bricks','mud_bricks','mossy_cobblestone','smooth_sandstone'],
+            ['smooth_sandstone','smooth_sandstone','smooth_sandstone','smooth_sandstone','smooth_sandstone','smooth_sandstone','smooth_sandstone','smooth_sandstone','smooth_sandstone']
+          ]
+        }
+      ];
+
+      const MC_TEX_CACHE = {};
+      function hash2(x, y, seed) {
+        let n = (x * 374761393 + y * 668265263 + seed * 1442695041) | 0;
+        n = (n ^ (n >>> 13)) * 1274126177;
+        return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+      }
+
+      function getMcBlockCanvas(id) {
+        if (MC_TEX_CACHE[id]) return MC_TEX_CACHE[id];
+        const c = document.createElement('canvas');
+        c.width = 16; c.height = 16;
+        const g = c.getContext('2d');
+
+        const px = (x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
+        const fill = (col) => { g.fillStyle = col; g.fillRect(0, 0, 16, 16); };
+
+        const drawBricks = (base, light, dark, mortar, seed, tileMode) => {
+          fill(base);
+          for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+              const r = hash2(x, y, seed);
+              if (r < 0.22) px(x, y, light);
+              else if (r > 0.78) px(x, y, dark);
+            }
+          }
+          g.fillStyle = mortar;
+          if (tileMode === 'tiles4') {
+            for (let y = 0; y < 16; y += 4) g.fillRect(0, y, 16, 1);
+            for (let row = 0; row < 4; row++) {
+              const off = (row % 2) * 2;
+              for (let x = off; x < 16; x += 4) g.fillRect(x, row * 4, 1, 4);
+            }
+          } else {
+            for (let y = 0; y < 16; y += 4) g.fillRect(0, y, 16, 1);
+            for (let row = 0; row < 4; row++) {
+              const off = (row % 2) * 4;
+              g.fillRect(off, row * 4, 1, 4);
+              g.fillRect((off + 8) % 16, row * 4, 1, 4);
+            }
+          }
+        };
+
+        const drawPlanks = (c1, c2, c3, mortar, seed) => {
+          fill(c1);
+          for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+              const r = hash2(x, y, seed);
+              if (r < 0.25) px(x, y, c2);
+              else if (r > 0.8) px(x, y, c3);
+            }
+          }
+          g.fillStyle = mortar;
+          [0, 4, 8, 12].forEach((y) => g.fillRect(0, y, 16, 1));
+          g.fillRect(7, 0, 1, 4); g.fillRect(14, 4, 1, 4); g.fillRect(3, 8, 1, 4); g.fillRect(10, 12, 1, 4);
+        };
+
+        const drawCobble = (c1, c2, c3, mortar, seed, mossy) => {
+          fill(mortar);
+          const stones = [
+            [1,1,6,4],[8,1,7,4],[1,6,4,4],[6,6,5,5],[12,6,3,4],[1,11,7,4],[9,12,6,3]
+          ];
+          stones.forEach(([sx, sy, sw, sh], idx) => {
+            for (let y = sy; y < sy + sh; y++) {
+              for (let x = sx; x < sx + sw; x++) {
+                const r = hash2(x, y, seed + idx * 7);
+                px(x, y, r < 0.3 ? c2 : (r > 0.72 ? c3 : c1));
+              }
+            }
+          });
+          if (mossy) {
+            for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+              if (hash2(x, y, 991) > 0.72) px(x, y, hash2(x, y, 992) > 0.5 ? '#588234' : '#3d6122');
+            }
+          }
+        };
+
+        if (id === 'air') {
+          g.clearRect(0, 0, 16, 16);
+        } else if (id === 'oak_log') {
+          fill('#6b4d2b');
+          for (let x = 0; x < 16; x++) {
+            for (let y = 0; y < 16; y++) {
+              const r = hash2(x, Math.floor(y / 2), 11);
+              if (x % 3 === 0 || r < 0.25) px(x, y, '#4f371c');
+              else if (r > 0.78) px(x, y, '#826038');
+            }
+          }
+        } else if (id === 'stripped_oak_log' || id === 'stripped_spruce_log') {
+          const base = id === 'stripped_oak_log' ? '#b58f58' : '#6b4e31';
+          const dark = id === 'stripped_oak_log' ? '#9e7844' : '#573d24';
+          const lite = id === 'stripped_oak_log' ? '#c7a26b' : '#7d5d3d';
+          fill(base);
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+            const r = hash2(Math.floor(x / 2), y, 21);
+            if (r < 0.28) px(x, y, dark);
+            else if (r > 0.76) px(x, y, lite);
+          }
+        } else if (id === 'oak_planks') {
+          drawPlanks('#a27d47', '#b89056', '#8d6938', '#6b4c24', 31);
+        } else if (id === 'spruce_planks') {
+          drawPlanks('#6d4d2c', '#7c5935', '#5a3e21', '#422c15', 32);
+        } else if (id === 'stone_bricks') {
+          drawBricks('#7b7b7b', '#8c8c8c', '#686868', '#505050', 41);
+        } else if (id === 'mossy_stone_bricks') {
+          drawBricks('#7b7b7b', '#8c8c8c', '#686868', '#505050', 42);
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+            if (hash2(x, y, 420) > 0.73) px(x, y, hash2(x, y, 421) > 0.5 ? '#5b8739' : '#406626');
+          }
+        } else if (id === 'cobblestone') {
+          drawCobble('#7a7a7a', '#8e8e8e', '#656565', '#4c4c4c', 51, false);
+        } else if (id === 'mossy_cobblestone') {
+          drawCobble('#7a7a7a', '#8e8e8e', '#656565', '#4c4c4c', 52, true);
+        } else if (id === 'deepslate_bricks') {
+          drawBricks('#47474c', '#54545a', '#38383d', '#252529', 61);
+        } else if (id === 'deepslate_tiles') {
+          drawBricks('#37373c', '#45454b', '#2b2b30', '#1e1e22', 62, 'tiles4');
+        } else if (id === 'polished_deepslate') {
+          fill('#4a4a50');
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+            const r = hash2(x, y, 63);
+            if (r < 0.2) px(x, y, '#3f3f45'); else if (r > 0.84) px(x, y, '#58585f');
+          }
+          g.fillStyle = '#5e5e66'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 0, 1, 16);
+          g.fillStyle = '#2d2d32'; g.fillRect(0, 15, 16, 1); g.fillRect(15, 0, 1, 16);
+        } else if (id === 'smooth_quartz') {
+          fill('#eee7e0');
+          g.fillStyle = '#f8f4ef'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 0, 1, 16);
+          g.fillStyle = '#dcd2c8'; g.fillRect(0, 15, 16, 1); g.fillRect(15, 0, 1, 16);
+          for (let y = 2; y < 14; y++) for (let x = 2; x < 14; x++) if (hash2(x, y, 71) > 0.88) px(x, y, '#e4dbd2');
+        } else if (id === 'white_concrete') {
+          fill('#cfd5d6');
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (hash2(x, y, 72) > 0.82) px(x, y, '#d7dddd');
+        } else if (id === 'blackstone_bricks') {
+          drawBricks('#2d2830', '#39323d', '#221e24', '#161318', 81);
+        } else if (id === 'nether_bricks') {
+          drawBricks('#34191e', '#412026', '#261115', '#1a0b0e', 82);
+        } else if (id === 'red_nether_bricks') {
+          drawBricks('#4c0c12', '#611118', '#38080c', '#240407', 83);
+        } else if (id === 'gilded_blackstone') {
+          fill('#29242b');
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+            const r = hash2(x, y, 84);
+            if (r > 0.86) px(x, y, '#f5c542');
+            else if (r > 0.81) px(x, y, '#c98a18');
+            else if (r < 0.2) px(x, y, '#38313b');
+          }
+        } else if (id === 'dark_prismarine') {
+          drawBricks('#315b4f', '#3d6e60', '#25473e', '#1a332c', 91, 'tiles4');
+        } else if (id === 'prismarine_bricks') {
+          drawBricks('#5da392', '#6fb8a6', '#4a8576', '#36665a', 92);
+        } else if (id === 'sea_lantern') {
+          fill('#8ad0c6');
+          g.fillStyle = '#c8f5ee'; g.fillRect(2, 2, 12, 12);
+          g.fillStyle = '#ebfffc'; g.fillRect(4, 4, 8, 8);
+          g.fillStyle = '#5da39a'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 15, 16, 1); g.fillRect(0, 0, 1, 16); g.fillRect(15, 0, 1, 16);
+        } else if (id === 'glass_pane' || id === 'cyan_glass') {
+          const tint = id === 'cyan_glass' ? 'rgba(56, 189, 248, 0.42)' : 'rgba(165, 222, 250, 0.34)';
+          const rim = id === 'cyan_glass' ? '#38bdf8' : '#b4e4fa';
+          g.fillStyle = tint; g.fillRect(0, 0, 16, 16);
+          g.fillStyle = rim;
+          g.fillRect(0, 0, 16, 1); g.fillRect(0, 15, 16, 1); g.fillRect(0, 0, 1, 16); g.fillRect(15, 0, 1, 16);
+          g.fillStyle = '#ffffff';
+          px(3, 3, '#fff'); px(4, 3, '#fff'); px(3, 4, '#fff');
+          px(11, 11, '#fff'); px(12, 11, '#fff'); px(11, 12, '#fff');
+        } else if (id === 'iron_bars') {
+          g.fillStyle = '#8b9299';
+          g.fillRect(3, 0, 2, 16); g.fillRect(11, 0, 2, 16);
+          g.fillRect(0, 4, 16, 1); g.fillRect(0, 11, 16, 1);
+          g.fillStyle = '#c2c8ce';
+          g.fillRect(3, 0, 1, 16); g.fillRect(11, 0, 1, 16);
+        } else if (id === 'lantern' || id === 'soul_lantern') {
+          const glow1 = id === 'soul_lantern' ? '#38bdf8' : '#f59e0b';
+          const glow2 = id === 'soul_lantern' ? '#bae6fd' : '#fef08a';
+          g.fillStyle = '#3d424a';
+          g.fillRect(7, 0, 2, 3); g.fillRect(5, 3, 6, 2); g.fillRect(4, 5, 8, 9); g.fillRect(5, 14, 6, 1);
+          g.fillStyle = glow1; g.fillRect(5, 6, 6, 7);
+          g.fillStyle = glow2; g.fillRect(6, 7, 4, 5);
+        } else if (id === 'mud_bricks') {
+          drawBricks('#8b654a', '#9c7356', '#75533b', '#573c29', 101);
+        } else if (id === 'smooth_sandstone') {
+          fill('#e0cfa3');
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (hash2(x, y, 102) > 0.84) px(x, y, '#d4c190');
+          g.fillStyle = '#efe2be'; g.fillRect(0, 0, 16, 1);
+          g.fillStyle = '#bfa977'; g.fillRect(0, 15, 16, 1);
+        } else if (id === 'moss_block') {
+          fill('#597d31');
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+            const r = hash2(x, y, 103);
+            if (r < 0.25) px(x, y, '#6e973f'); else if (r > 0.78) px(x, y, '#426022');
+          }
+        } else if (id === 'smooth_stone') {
+          fill('#9e9e9e');
+          g.fillStyle = '#b3b3b3'; g.fillRect(0, 0, 16, 1); g.fillRect(0, 0, 1, 16);
+          g.fillStyle = '#7d7d7d'; g.fillRect(0, 15, 16, 1); g.fillRect(15, 0, 1, 16);
+        }
+
+        MC_TEX_CACHE[id] = c;
+        return c;
+      }
+
+      function renderBuilds() {
+        const isAr = state.lang === 'ar';
+        const styleObj = BUILD_STYLES.find((s) => s.id === state.buildStyle) || BUILD_STYLES[0];
+
+        const pillsEl = document.getElementById('builds-style-pills');
+        if (pillsEl) {
+          pillsEl.innerHTML = BUILD_STYLES.map((s) => `
+            <button type="button" data-build-style="${s.id}" class="pill-btn ${s.id === styleObj.id ? 'active' : ''}">${isAr ? s.ar : s.en}</button>
+          `).join('');
+          pillsEl.querySelectorAll('[data-build-style]').forEach((b) => {
+            b.addEventListener('click', () => {
+              state.buildStyle = b.dataset.buildStyle;
+              state.buildSelectedCell = null;
+              renderBuilds();
+            });
+          });
+        }
+
+        const gridBtn = document.getElementById('builds-grid-btn');
+        if (gridBtn) {
+          gridBtn.textContent = state.buildGrid ? t('buildsGridBtn') : t('buildsGridOff');
+        }
+
+        const canvas = document.getElementById('builds-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const rows = styleObj.grid.length;
+        const cols = styleObj.grid[0].length;
+        const cell = 48;
+        canvas.width = cols * cell;
+        canvas.height = rows * cell;
+        ctx.imageSmoothingEnabled = false;
+
+        // Night sky backdrop so windows & battlements look natural
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#071324');
+        grad.addColorStop(1, '#0d223a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const counts = {};
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const bid = styleObj.grid[r][c];
+            if (bid !== 'air') counts[bid] = (counts[bid] || 0) + 1;
+            const tex = getMcBlockCanvas(bid);
+            ctx.drawImage(tex, c * cell, r * cell, cell, cell);
+            if (state.buildGrid) {
+              ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(c * cell + 0.5, r * cell + 0.5, cell - 1, cell - 1);
+            }
+          }
+        }
+
+        if (state.buildSelectedCell) {
+          const { r, c } = state.buildSelectedCell;
+          if (r >= 0 && r < rows && c >= 0 && c < cols) {
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(c * cell + 1.5, r * cell + 1.5, cell - 3, cell - 3);
+          }
+        }
+
+        // Inspector bar
+        const insp = document.getElementById('builds-inspector');
+        if (insp) {
+          if (state.buildSelectedCell) {
+            const { r, c } = state.buildSelectedCell;
+            const bid = (styleObj.grid[r] && styleObj.grid[r][c]) || 'air';
+            const meta = MC_BLOCKS[bid] || { en: bid, ar: bid, roleEn: '', roleAr: '' };
+            insp.innerHTML = `<canvas id="builds-insp-icon" width="32" height="32" style="width:32px;height:32px;border-radius:6px;image-rendering:pixelated;border:1px solid rgba(56,189,248,0.4);flex-shrink:0;"></canvas>
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:700;color:#fff;">${escapeHtml(isAr ? meta.ar : meta.en)}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${isAr ? `الصف ${r + 1}، العمود ${c + 1} • ${meta.roleAr}` : `Row ${r + 1}, Col ${c + 1} • ${meta.roleEn}`}</div>
+              </div>`;
+            const ic = document.getElementById('builds-insp-icon');
+            if (ic) {
+              const ictx = ic.getContext('2d');
+              ictx.imageSmoothingEnabled = false;
+              ictx.drawImage(getMcBlockCanvas(bid), 0, 0, 32, 32);
+            }
+          } else {
+            insp.innerHTML = `<span style="color:var(--text-muted);">${escapeHtml(t('buildsHint'))}</span>`;
+          }
+        }
+
+        // Materials breakdown
+        const matEl = document.getElementById('builds-materials');
+        if (matEl) {
+          const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+          matEl.innerHTML = entries.map(([bid, cnt]) => {
+            const meta = MC_BLOCKS[bid] || { en: bid, ar: bid, roleEn: '', roleAr: '' };
+            return `
+              <div class="loc-card" style="flex-direction:row;align-items:center;gap:12px;padding:10px 12px;">
+                <canvas data-mc-icon="${bid}" width="36" height="36" style="width:36px;height:36px;border-radius:6px;image-rendering:pixelated;border:1px solid rgba(255,255,255,0.12);flex-shrink:0;"></canvas>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:13px;font-weight:700;color:#fff;">${escapeHtml(isAr ? meta.ar : meta.en)}</div>
+                  <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(isAr ? meta.roleAr : meta.roleEn)}</div>
+                </div>
+                <span class="badge mono" style="color:var(--cyan);font-size:13px;font-weight:700;">&times;${cnt}</span>
+              </div>
+            `;
+          }).join('');
+          matEl.querySelectorAll('canvas[data-mc-icon]').forEach((ic) => {
+            const ictx = ic.getContext('2d');
+            ictx.imageSmoothingEnabled = false;
+            ictx.drawImage(getMcBlockCanvas(ic.dataset.mcIcon), 0, 0, 36, 36);
+          });
+        }
+      }
+
+      document.getElementById('builds-canvas').addEventListener('click', (e) => {
+        const canvas = e.currentTarget;
+        const rect = canvas.getBoundingClientRect();
+        const styleObj = BUILD_STYLES.find((s) => s.id === state.buildStyle) || BUILD_STYLES[0];
+        const rows = styleObj.grid.length;
+        const cols = styleObj.grid[0].length;
+        const x = ((e.clientX - rect.left) / rect.width) * cols;
+        const y = ((e.clientY - rect.top) / rect.height) * rows;
+        const c = Math.max(0, Math.min(cols - 1, Math.floor(x)));
+        const r = Math.max(0, Math.min(rows - 1, Math.floor(y)));
+        state.buildSelectedCell = { r, c };
+        renderBuilds();
+      });
+
+      document.getElementById('builds-grid-btn').addEventListener('click', () => {
+        state.buildGrid = !state.buildGrid;
+        renderBuilds();
+      });
+
+      document.getElementById('builds-copy-btn').addEventListener('click', () => {
+        const isAr = state.lang === 'ar';
+        const styleObj = BUILD_STYLES.find((s) => s.id === state.buildStyle) || BUILD_STYLES[0];
+        const counts = {};
+        styleObj.grid.forEach((row) => row.forEach((bid) => { if (bid !== 'air') counts[bid] = (counts[bid] || 0) + 1; }));
+        const lines = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([bid, cnt]) => {
+          const meta = MC_BLOCKS[bid] || { en: bid, ar: bid };
+          return `- ${isAr ? meta.ar : meta.en}: ${cnt}`;
+        });
+        const text = `${isAr ? styleObj.ar : styleObj.en}\n` + lines.join('\n');
+        copyText(text, isAr ? 'تم نسخ قائمة المواد!' : 'Materials list copied!');
+      });
+
 
       initFirebase();
       initPwaManifest();
